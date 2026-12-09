@@ -1,14 +1,10 @@
-<!doctype html>
-<html lang="pt-PT">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta name="robots" content="noindex, nofollow">
-<title>Gest&#xe3;o</title>
+<title>Gestão</title>
 <link rel="icon" id="favicon" type="image/svg+xml" href="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500;600&display=swap">
 <style>
-/* Layout: cabe\e7 alho em duas faixas (marca + separadores; m\ea s + parqu\ed metro), conte\fa do a toda a largura; pain\e9 is com faixa de t\ed tulo azul como as tabelas do Excel */
+/* Layout: cabeçalho em duas faixas (marca + separadores; mês + parquímetro), conteúdo a toda a largura; painéis com faixa de título azul como as tabelas do Excel */
 :root{
   --bg:#0A1730; --surface:#10213F; --sunk:#172C52; --fg:#E6EEF9; --muted:#93A7C6; --line:#22406B; --sep:rgba(255,255,255,.07);
   --band:#1B4F94; --band-fg:#EEF5FF; --band-sub:#A9C6EC;
@@ -26,7 +22,7 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.45}
 [hidden]{display:none!important}
 
-/* Cabe\e7 alho */
+/* Cabeçalho */
 header.top{position:sticky;top:0;z-index:5;background:var(--head);color:var(--head-fg);border-bottom:1px solid var(--line)}
 .top-1{display:flex;align-items:stretch;gap:18px;padding:0 24px;height:58px;border-bottom:1px solid var(--head-sunk)}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:19px;letter-spacing:.01em;font-stretch:90%}
@@ -45,7 +41,7 @@ header.top{position:sticky;top:0;z-index:5;background:var(--head);color:var(--he
 .mes button{color:var(--head-muted);font-size:20px}
 .mes button:hover{color:var(--head-fg)}
 
-/* Parqu\ed metro */
+/* Parquímetro */
 .meter{align-self:center;display:flex;align-items:center;gap:6px;background:var(--head-sunk);border-radius:999px;padding:5px 6px 5px 16px}
 .mes .today-btn{margin-left:10px;padding:5px 12px;border-radius:999px;background:var(--accent-soft);border-color:transparent;color:var(--accent);font-size:13px}
 .mes .today-btn:hover{background:var(--accent);color:var(--accent-fg)}
@@ -101,7 +97,7 @@ td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
 tbody tr:hover td{background:var(--sunk)}
 .tbl-wrap{overflow-x:auto}
 
-/* Pain\e9 is com faixa de t\ed tulo */
+/* Painéis com faixa de título */
 .calc,.group,.tasks-card{padding:0;overflow:hidden;display:flex;flex-direction:column;gap:16px}
 .calc>.ch,.group>.gh,.tasks-card>.sec-head{background:var(--band);color:var(--band-fg);padding:11px 20px;margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .calc>.ch .sub,.group>.gh .sub,.tasks-card>.sec-head .sub,.calc>.ch .k3-legend{color:var(--band-sub)}
@@ -190,7 +186,7 @@ tbody tr:hover td{background:var(--sunk)}
 .chk{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);cursor:pointer;padding-bottom:8px}
 .chk input{width:16px;height:16px;accent-color:var(--accent)}
 
-/* Configura\e7 \f5 es */
+/* Configurações */
 .cfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
 .cfg-group{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;padding-top:12px;border-top:1px solid var(--line)}
 .btn-file input{display:none}
@@ -315,7 +311,7 @@ tbody tr:hover td{background:var(--sunk)}
 .goals td input{width:calc(100% - 20px);display:inline-block}
 .calc.c-k1 .big{border-top:none;padding-top:0}
 .av-note{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:10px;background:var(--accent-soft);color:var(--fg);font-size:14px}
-/* Anima\e7 \e3 o ao passar o rato nos indicadores */
+/* Animação ao passar o rato nos indicadores */
 .kpi-tag{border-radius:11px 11px 0 0}
 .kpis .kpi:first-child{border-bottom-left-radius:11px}.kpis .kpi:last-child{border-bottom-right-radius:11px}
 #kpiK6 .kpi{border-radius:0 0 11px 11px}
@@ -359,47 +355,48 @@ tbody tr:hover td{background:var(--sunk)}
 .goals-empty .row select{width:200px}
 .danger-txt{color:var(--bad)!important}
 .nm-in{width:280px;font-weight:700}
+.game-wrap{margin:0 -32px -48px;border-top:1px solid var(--line);background:var(--surface)}
+#game{display:block;width:100%;height:180px;outline:none;cursor:pointer;touch-action:manipulation}
 .toast{position:fixed;right:32px;bottom:28px;background:var(--head);color:var(--head-fg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:30;border-left:4px solid var(--accent)}
 </style>
-</head>
-<body>
+
 <header class="top">
   <div class="top-1">
-    <div class="brand"><i></i>Gest&#xe3;o</div>
+    <div class="brand"><i></i>Gestão</div>
     <nav class="tabs">
       <button class="nav" data-tab="dash" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</button>
-      <button class="nav" data-tab="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>Hist&#xf3;rico</button>
+      <button class="nav" data-tab="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>Histórico</button>
       <button class="nav" data-tab="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Avarias</button>
     </nav>
     <div class="grow"></div>
-<div class="meter" id="meter" title="Parqu&#xed;metro">
+<div class="meter" id="meter" title="Parquímetro">
         <span class="lbl pk" aria-hidden="true">P</span>
         <span class="time" id="meterTime">--:--</span>
         <span class="bar"><i id="meterBar"></i></span>
         <span class="end" id="meterEnd"></span>
-        <label class="mt-lbl" for="meterAt">Acaba &#xe0;s</label>
+        <label class="mt-lbl" for="meterAt">Acaba às</label>
         <input id="meterAt" type="text" inputmode="numeric" maxlength="5" placeholder="16:00" autocomplete="off" aria-label="Hora a que acaba o estacionamento (24 horas)">
         <button id="meterSet" class="mt-go">Avisar</button>
-        <button id="stopMeter" aria-label="Cancelar" title="Cancelar">&#x25a0;</button>
+        <button id="stopMeter" aria-label="Cancelar" title="Cancelar">■</button>
         <button id="stopAlarm" class="stopA" hidden>Parar alarme</button>
       </div>
-    <button class="nav gear" data-tab="cfg" aria-label="Configura&#xe7;&#xf5;es" title="Configura&#xe7;&#xf5;es"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    <button class="nav gear" data-tab="cfg" aria-label="Configurações" title="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
   <div class="top-2">
-    <div class="mes"><button class="ghost" id="mPrev" aria-label="M&#xea;s anterior">&#x2039;</button><b id="mesLabel"></b><button class="ghost" id="mNext" aria-label="M&#xea;s seguinte">&#x203a;</button><button class="today-btn" id="mToday" hidden>&#x21ba; M&#xea;s atual</button></div>
+    <div class="mes"><button class="ghost" id="mPrev" aria-label="Mês anterior">‹</button><b id="mesLabel"></b><button class="ghost" id="mNext" aria-label="Mês seguinte">›</button><button class="today-btn" id="mToday" hidden>↺ Mês atual</button></div>
     <div class="grow"></div>
 
   </div>
 </header>
 <div class="content">
-  <div class="bk-banner" id="bkBanner" hidden><span class="bk-ic">&#x1f4be;</span><span><b id="bkMsg"></b> Os dados s&#xf3; existem neste navegador.</span><span class="grow"></span><button class="primary" id="bkNow">Descarregar c&#xf3;pia .txt</button><button class="ghost" id="bkLater">Lembrar amanh&#xe3;</button></div>
+  <div class="bk-banner" id="bkBanner" hidden><span class="bk-ic">💾</span><span><b id="bkMsg"></b> Os dados só existem neste navegador.</span><span class="grow"></span><button class="primary" id="bkNow">Descarregar cópia .txt</button><button class="ghost" id="bkLater">Lembrar amanhã</button></div>
       <!-- DASHBOARD -->
       <section id="tab-dash" class="tabpane" style="display:flex;flex-direction:column;gap:24px">
         <div>
-          <div class="sec-head"><div class="row" style="gap:14px;min-width:0"><h2>Indicadores do m&#xea;s</h2><span id="totQuip" class="quip-head"></span></div><span class="sub" id="kpiHint">Clica num indicador para o atualizar</span></div>
+          <div class="sec-head"><div class="row" style="gap:14px;min-width:0"><h2>Indicadores do mês</h2><span id="totQuip" class="quip-head"></span></div><span class="sub" id="kpiHint">Clica num indicador para o atualizar</span></div>
           <div class="kpi-wrap">
-            <div class="kpi-k6-box"><div class="kpi-tag">&#x26a0; Aten&#xe7;&#xe3;o &#xb7; taxa obrigat&#xf3;ria</div><div id="kpiK6"></div></div>
-            <div class="kpi-k5-box"><div class="kpi-tag"><span data-nm="k5"></span> = (<span data-nm="k1"></span> 20% + <span data-nm="k2"></span> 30% + <span data-nm="k3"></span> 20% + <span data-nm="k4"></span> 30%) &#xd7; 0,85 + Equipa &#xd7; 0,15</div><div class="kpis" id="kpis"></div></div>
+            <div class="kpi-k6-box"><div class="kpi-tag">⚠ Atenção · taxa obrigatória</div><div id="kpiK6"></div></div>
+            <div class="kpi-k5-box"><div class="kpi-tag"><span data-nm="k5"></span> = (<span data-nm="k1"></span> 20% + <span data-nm="k2"></span> 30% + <span data-nm="k3"></span> 20% + <span data-nm="k4"></span> 30%) × 0,85 + Equipa × 0,15</div><div class="kpis" id="kpis"></div></div>
           </div>
         </div>
         <div>
@@ -407,36 +404,37 @@ tbody tr:hover td{background:var(--sunk)}
           <div class="card tasks-card">
             <div class="sec-head"><b style="font-family:var(--f-display);font-size:18px;font-weight:700">Para fazer</b><button class="ghost" id="clearDone">Limpar feitas</button></div>
             <form class="row" id="taskForm" style="margin-bottom:6px;max-width:720px">
-              <input id="taskInput" placeholder="Nova tarefa&#x2026;" autocomplete="off">
+              <input id="taskInput" placeholder="Nova tarefa…" autocomplete="off">
               <button class="primary" type="submit">Adicionar</button>
             </form>
             <ul class="tasks" id="taskList"></ul>
           </div>
         </div>
+        <div class="game-wrap"><canvas id="game" tabindex="0" aria-label="Jogo: corre, salta e baixa-te para fugir aos obstáculos"></canvas></div>
       </section>
 
       <!-- CALCULADORAS (janela) -->
       <div id="tab-calc" class="modal" hidden role="dialog" aria-modal="true"><div class="modal-box">
         <div class="calcs">
           <div class="card calc c-k2" data-calc="k2">
-            <div class="ch"><h2 data-nm="k2"></h2><span class="sub">(Promotores &#x2212; Detratores) &#xf7; Total</span></div>
+            <div class="ch"><h2 data-nm="k2"></h2><span class="sub">(Promotores − Detratores) ÷ Total</span></div>
             <table>
               <thead><tr><th></th><th>Promotor</th><th>Neutro</th><th>Detrator</th><th>Total</th><th data-nm="k2"></th></tr></thead>
               <tbody>
                 <tr><td>Hoje</td><td><input id="k2-h-p" data-k="k2.h.p" type="number" min="0"></td><td><input id="k2-h-n" data-k="k2.h.n" type="number" min="0"></td><td><input id="k2-h-d" data-k="k2.h.d" type="number" min="0"></td><td class="out" id="k2-h-t"></td><td class="out" id="k2-h-r"></td></tr>
-                <tr><td>At&#xe9; ontem</td><td><input id="k2-o-p" data-k="k2.o.p" type="number" min="0"></td><td><input id="k2-o-n" data-k="k2.o.n" type="number" min="0"></td><td><input id="k2-o-d" data-k="k2.o.d" type="number" min="0"></td><td class="out" id="k2-o-t"></td><td class="out" id="k2-o-r"></td></tr>
+                <tr><td>Até ontem</td><td><input id="k2-o-p" data-k="k2.o.p" type="number" min="0"></td><td><input id="k2-o-n" data-k="k2.o.n" type="number" min="0"></td><td><input id="k2-o-d" data-k="k2.o.d" type="number" min="0"></td><td class="out" id="k2-o-t"></td><td class="out" id="k2-o-r"></td></tr>
                 <tr class="tot"><td>Total</td><td id="k2-t-p"></td><td id="k2-t-n"></td><td id="k2-t-d"></td><td id="k2-t-t"></td><td id="k2-t-r" class="res"></td></tr>
               </tbody>
             </table>
             <div class="dist"><div class="db" id="k2-bar"></div><div class="dl" id="k2-leg"></div></div>
-            <div class="big" id="k2-bigrow"><span><span data-nm="k2"></span> do m&#xea;s</span><span class="verdict" id="k2-v"></span><b id="k2-big"></b></div>
-            <div class="calc-acts"><span class="sub" style="margin-right:auto;align-self:center">Fechar dia soma o Hoje ao At&#xe9; ontem e limpa o Hoje.</span><button data-close="k2">Fechar dia</button></div>
+            <div class="big" id="k2-bigrow"><span><span data-nm="k2"></span> do mês</span><span class="verdict" id="k2-v"></span><b id="k2-big"></b></div>
+            <div class="calc-acts"><span class="sub" style="margin-right:auto;align-self:center">Fechar dia soma o Hoje ao Até ontem e limpa o Hoje.</span><button data-close="k2">Fechar dia</button></div>
           </div>
 
           <div class="card calc c-k6" data-calc="k6">
-            <div class="ch"><h2 data-nm="k6"></h2><span class="sub">Quantidade &#xf7; Fechadas</span></div>
+            <div class="ch"><h2 data-nm="k6"></h2><span class="sub">Quantidade ÷ Fechadas</span></div>
             <table>
-              <thead><tr><th></th><th>At&#xe9; ontem</th><th>Hoje</th><th>Total</th></tr></thead>
+              <thead><tr><th></th><th>Até ontem</th><th>Hoje</th><th>Total</th></tr></thead>
               <tbody>
                 <tr><td>Fechadas</td><td><input id="k6-o-f" data-k="k6.o.f" type="number" min="0"></td><td><input id="k6-h-f" data-k="k6.h.f" type="number" min="0"></td><td class="out" id="k6-t-f"></td></tr>
                 <tr><td>Quantidade</td><td><input id="k6-o-q" data-k="k6.o.q" type="number" min="0"></td><td><input id="k6-h-q" data-k="k6.h.q" type="number" min="0"></td><td class="out" id="k6-t-q"></td></tr>
@@ -448,39 +446,39 @@ tbody tr:hover td{background:var(--sunk)}
           </div>
 
           <div class="card calc c-k4" data-calc="k4">
-            <div class="ch"><h2 data-nm="k4"></h2><span class="sub">Tratadas &#xf7; Horas</span></div>
+            <div class="ch"><h2 data-nm="k4"></h2><span class="sub">Tratadas ÷ Horas</span></div>
             <div class="k4-grid">
               <label class="f" for="horas">Horas trabalhadas<input id="horas" data-k="horas" type="number" min="0" step="0.5"></label>
-              <label class="f" for="trat">Tratadas no m&#xea;s<input id="trat" data-k="trat" type="number" min="0"></label>
+              <label class="f" for="trat">Tratadas no mês<input id="trat" data-k="trat" type="number" min="0"></label>
             </div>
             <div class="big" id="k4-bigrow"><span><span data-nm="k4"></span></span><span class="verdict" id="k4-v"></span><b id="k4-r"></b></div>
           </div>
 
           <div class="card calc c-k3" data-calc="k3">
-            <div class="ch"><h2 data-nm="k3"></h2><span class="k3-legend"><span>Quantidade de respostas por nota</span><span class="down">0&#x2013;6</span><span class="up">9&#x2013;10</span></span></div>
+            <div class="ch"><h2 data-nm="k3"></h2><span class="k3-legend"><span>Quantidade de respostas por nota</span><span class="down">0–6</span><span class="up">9–10</span></span></div>
             <div class="k3" id="k3Grid"></div>
             <div class="dist"><div class="db" id="k3-bar"></div><div class="dl" id="k3-leg"></div></div>
-            <div class="big" id="k3-bigrow"><span>Nota &#xb7; <span id="k3-n" style="text-transform:none"></span></span><span class="verdict" id="k3-v"></span><b id="k3-r"></b></div>
+            <div class="big" id="k3-bigrow"><span>Nota · <span id="k3-n" style="text-transform:none"></span></span><span class="verdict" id="k3-v"></span><b id="k3-r"></b></div>
           </div>
 
           <div class="card calc c-k1" data-calc="k1">
-            <div class="ch"><h2 data-nm="k1"></h2><span class="sub">Menor &#xe9; melhor &#xb7; conta 20% no <span data-nm="k5"></span></span></div>
+            <div class="ch"><h2 data-nm="k1"></h2><span class="sub">Menor é melhor · conta 20% no <span data-nm="k5"></span></span></div>
             <div class="big" id="k1-bigrow"><span><span data-nm="k1"></span></span><span class="verdict" id="k1-v"></span><b id="k1-big"></b></div>
           </div>
 
           <div class="card calc c-k5" data-calc="k5">
-            <div class="ch"><h2 data-nm="k5"></h2><span class="sub">(<span data-nm="k1"></span> &#xd7; 0,2 + <span data-nm="k2"></span> &#xd7; 0,3 + <span data-nm="k3"></span> &#xd7; 0,2 + <span data-nm="k4"></span> &#xd7; 0,3) &#xd7; 0,85 + equipa &#xd7; 0,15</span></div>
+            <div class="ch"><h2 data-nm="k5"></h2><span class="sub">(<span data-nm="k1"></span> × 0,2 + <span data-nm="k2"></span> × 0,3 + <span data-nm="k3"></span> × 0,2 + <span data-nm="k4"></span> × 0,3) × 0,85 + equipa × 0,15</span></div>
             <div class="k5-grid">
-              <label class="f" for="k5-r">N&#xed;vel <span data-nm="k1"></span> (auto)<input id="k5-r" type="number" disabled title="Grau autom&#xe1;tico do m&#xea;s"></label>
-              <label class="f" for="k5-n">N&#xed;vel <span data-nm="k2"></span> (auto)<input id="k5-n" type="number" disabled title="Grau autom&#xe1;tico do m&#xea;s"></label>
-              <label class="f" for="k5-i">N&#xed;vel <span data-nm="k3"></span> (auto)<input id="k5-i" type="number" disabled title="Grau autom&#xe1;tico do m&#xea;s"></label>
-              <label class="f" for="k5-p">N&#xed;vel <span data-nm="k4"></span><input id="k5-p" data-k="k5.p" type="number" min="1" max="5" step="1"></label>
+              <label class="f" for="k5-r">Nível <span data-nm="k1"></span><input id="k5-r" data-k="k5.mr" type="number" min="1" max="5" step="1" title="Vazio = grau automático"></label>
+              <label class="f" for="k5-n">Nível <span data-nm="k2"></span><input id="k5-n" data-k="k5.mn" type="number" min="1" max="5" step="1" title="Vazio = grau automático"></label>
+              <label class="f" for="k5-i">Nível <span data-nm="k3"></span><input id="k5-i" data-k="k5.mi" type="number" min="1" max="5" step="1" title="Vazio = grau automático"></label>
+              <label class="f" for="k5-p">Nível <span data-nm="k4"></span><input id="k5-p" data-k="k5.p" type="number" min="1" max="5" step="1"></label>
               <span class="sep"></span>
               <label class="f" for="k5-eq"><span data-nm="k5"></span> equipa<input id="k5-eq" data-k="k5.eq" type="number" step="0.01"></label>
               <label class="f" for="k5-at"><span data-nm="k5"></span> atual (auto)<input id="k5-at" type="number" disabled></label>
             </div>
             <div class="big" id="k5-bigrow"><span><span data-nm="k5"></span> atual</span><span class="verdict" id="k5-v"></span><b id="k5-big"></b></div>
-            <div class="sub" style="text-align:right">Diferen&#xe7;a para a equipa: <b id="k5-cmp" class="mono"></b></div>
+            <div class="sub" style="text-align:right">Diferença para a equipa: <b id="k5-cmp" class="mono"></b></div>
           </div>
         </div>
       </div></div>
@@ -488,34 +486,34 @@ tbody tr:hover td{background:var(--sunk)}
       <!-- AVARIAS -->
       <section id="tab-hist" class="tabpane" hidden>
         <div class="card hist-card">
-          <div class="sec-head"><h2>Evolu&#xe7;&#xe3;o por m&#xea;s</h2><div class="seg" id="histSeg"></div></div>
+          <div class="sec-head"><h2>Evolução por mês</h2><div class="seg" id="histSeg"></div></div>
           <div id="histChart" class="hist-chart"></div>
         </div>
         <div class="card" style="margin-top:24px">
-          <div class="sec-head"><h2>Todos os meses</h2><span class="sub">Clica num m&#xea;s para o abrir no dashboard</span></div>
+          <div class="sec-head"><h2>Todos os meses</h2><span class="sub">Clica num mês para o abrir no dashboard</span></div>
           <div class="tbl-wrap"><table class="hist-tbl"><thead><tr id="histHead"></tr></thead><tbody id="histBody"></tbody></table></div>
         </div>
       </section>
 
       <section id="tab-av" class="tabpane" hidden style="flex-direction:column;gap:20px">
-        <div class="av-note">&#x1f512; <span><b>Estes registos n&#xe3;o s&#xe3;o guardados.</b> Desaparecem ao fechar ou recarregar a p&#xe1;gina e nunca entram na c&#xf3;pia de seguran&#xe7;a. Copia a tabela antes de sair.</span></div>
+        <div class="av-note">🔒 <span><b>Estes registos não são guardados.</b> Desaparecem ao fechar ou recarregar a página e nunca entram na cópia de segurança. Copia a tabela antes de sair.</span></div>
         <form class="card av-form" id="avForm">
           <label class="f" for="avDate">Data<input type="date" id="avDate" required></label>
-          <label class="f" for="avSolic">Solicita&#xe7;&#xe3;o<input id="avSolic" autocomplete="off"></label>
-          <label class="f" for="avServ">Servi&#xe7;o<input id="avServ" autocomplete="off"></label>
+          <label class="f" for="avSolic">Solicitação<input id="avSolic" autocomplete="off"></label>
+          <label class="f" for="avServ">Serviço<input id="avServ" autocomplete="off"></label>
           <label class="f" for="avOlt">OLT<input id="avOlt" autocomplete="off"></label>
           <label class="f" for="avPon">PON<input id="avPon" autocomplete="off"></label>
-          <label class="f" for="avCp">C&#xf3;digo postal<input id="avCp" placeholder="0000000" inputmode="numeric" autocomplete="off"></label>
+          <label class="f" for="avCp">Código postal<input id="avCp" placeholder="0000000" inputmode="numeric" autocomplete="off"></label>
           <label class="f" for="avTicket">Ticket<input id="avTicket" autocomplete="off"></label>
-          <label class="f wide" for="avRes">Resolu&#xe7;&#xe3;o final<textarea id="avRes" rows="2"></textarea></label>
-          <div class="acts"><span class="sub" id="avEditMsg" style="margin-right:auto"></span><button type="button" class="ghost" id="avCancel" hidden>Cancelar edi&#xe7;&#xe3;o</button><button class="primary" type="submit" id="avSubmit">Adicionar &#xe0; tabela</button></div>
+          <label class="f wide" for="avRes">Resolução final<textarea id="avRes" rows="2"></textarea></label>
+          <div class="acts"><span class="sub" id="avEditMsg" style="margin-right:auto"></span><button type="button" class="ghost" id="avCancel" hidden>Cancelar edição</button><button class="primary" type="submit" id="avSubmit">Adicionar à tabela</button></div>
         </form>
 
         <div class="card">
           <div class="sec-head" style="align-items:flex-end">
             <div class="av-tools">
               <label class="f" for="avFilter">Mostrar<select id="avFilter"></select></label>
-              <label class="chk"><input type="checkbox" id="avHeader" checked>Copiar com cabe&#xe7;alho</label>
+              <label class="chk"><input type="checkbox" id="avHeader" checked>Copiar com cabeçalho</label>
               <label class="chk"><input type="checkbox" id="avWithDate" checked>Incluir data</label>
             </div>
             <div class="row">
@@ -526,71 +524,71 @@ tbody tr:hover td{background:var(--sunk)}
           </div>
           <div class="tbl-wrap">
             <table class="av-tbl">
-              <thead><tr><th style="width:34px"><input type="checkbox" id="avAll" aria-label="Selecionar todas"></th><th>Data</th><th>Solicita&#xe7;&#xe3;o</th><th>Servi&#xe7;o</th><th>OLT</th><th>PON</th><th>C&#xf3;digo postal</th><th>Ticket</th><th>Resolu&#xe7;&#xe3;o final</th><th></th></tr></thead>
+              <thead><tr><th style="width:34px"><input type="checkbox" id="avAll" aria-label="Selecionar todas"></th><th>Data</th><th>Solicitação</th><th>Serviço</th><th>OLT</th><th>PON</th><th>Código postal</th><th>Ticket</th><th>Resolução final</th><th></th></tr></thead>
               <tbody id="avBody"></tbody>
             </table>
           </div>
-          <p class="sub" style="margin:12px 0 0">A c&#xf3;pia sai em formato de tabela: cola diretamente no Excel, Word, Outlook ou Teams.</p>
+          <p class="sub" style="margin:12px 0 0">A cópia sai em formato de tabela: cola diretamente no Excel, Word, Outlook ou Teams.</p>
         </div>
       </section>
 
-      <!-- CONFIGURA&#xc7;&#xd5;ES -->
+      <!-- CONFIGURAÇÕES -->
       <section id="tab-cfg" class="tabpane" hidden>
         <div class="set">
           <nav class="set-nav" id="setNav">
-            <button data-sp="names" class="on"><span>&#x270f;&#xfe0f;</span>Nomes<small>Indicadores</small></button>
-            <button data-sp="goals"><span>&#x1f3af;</span>Objetivos<small id="goalsSum"></small></button>
-            <button data-sp="alerts"><span>&#x1f514;</span>Alertas<small>Parqu&#xed;metro</small></button>
-            <button data-sp="backup"><span>&#x1f4be;</span>C&#xf3;pia de seguran&#xe7;a<small id="bkLast"></small></button>
-            <button data-sp="data"><span>&#x1f5d1;&#xfe0f;</span>Limpar dados<small>M&#xea;s ou tudo</small></button>
+            <button data-sp="names" class="on"><span>✏️</span>Nomes<small>Indicadores</small></button>
+            <button data-sp="goals"><span>🎯</span>Objetivos<small id="goalsSum"></small></button>
+            <button data-sp="alerts"><span>🔔</span>Alertas<small>Parquímetro</small></button>
+            <button data-sp="backup"><span>💾</span>Cópia de segurança<small id="bkLast"></small></button>
+            <button data-sp="data"><span>🗑️</span>Limpar dados<small>Mês ou tudo</small></button>
           </nav>
 
           <div class="set-body">
             <!-- Objetivos -->
             <div class="set-pane" data-pane="names">
               <div class="set-head"><h2>Nomes dos indicadores</h2></div>
-              <p class="sub">D&#xe1; o nome que quiseres a cada indicador. Os nomes ficam guardados s&#xf3; neste navegador, n&#xe3;o no c&#xf3;digo do site.</p>
+              <p class="sub">Dá o nome que quiseres a cada indicador. Os nomes ficam guardados só neste navegador, não no código do site.</p>
               <div id="nameRows"></div>
             </div>
             <div class="set-pane" data-pane="goals" hidden>
               <div class="set-head"><h2>Objetivos dos indicadores</h2>
-                <div class="goals-pick"><select id="gYear" aria-label="Ano"></select><select id="gMonth" aria-label="M&#xea;s"></select><span id="gState" class="gstate"></span></div>
+                <div class="goals-pick"><select id="gYear" aria-label="Ano"></select><select id="gMonth" aria-label="Mês"></select><span id="gState" class="gstate"></span></div>
               </div>
-              <div class="disclaimer">&#x26a0; <span>Estes valores e crit&#xe9;rios servem apenas para teste e simula&#xe7;&#xe3;o pessoal. N&#xe3;o s&#xe3;o crit&#xe9;rios oficiais, n&#xe3;o est&#xe3;o confirmados e n&#xe3;o s&#xe3;o usados para qualquer avalia&#xe7;&#xe3;o.</span></div>
+              <div class="disclaimer">⚠ <span>Estes valores e critérios servem apenas para teste e simulação pessoal. Não são critérios oficiais, não estão confirmados e não são usados para qualquer avaliação.</span></div>
               <div id="gEmpty" class="goals-empty" hidden>
                 <span id="gEmptyMsg"></span>
-                <div class="row"><select id="gFrom" aria-label="Copiar de"></select><button class="primary" id="gCreate">Criar objetivos deste m&#xea;s</button></div>
+                <div class="row"><select id="gFrom" aria-label="Copiar de"></select><button class="primary" id="gCreate">Criar objetivos deste mês</button></div>
               </div>
               <div class="tbl-wrap" id="gTable"><table class="goals"><thead><tr><th>Indicador</th><th>Grau 1</th><th>Grau 2</th><th>Grau 3</th><th>Grau 4</th><th>Grau 5</th></tr></thead><tbody id="goalRows"></tbody></table></div>
               <div class="set-foot" id="gMonthActs" hidden>
                 <span class="sub">Substituir pelos de</span><select id="gFrom2" aria-label="Substituir pelos de"></select><button id="gCopy">Copiar</button>
-                <span class="grow"></span><button class="ghost danger-txt" id="gRemove">Apagar objetivos deste m&#xea;s</button>
+                <span class="grow"></span><button class="ghost danger-txt" id="gRemove">Apagar objetivos deste mês</button>
               </div>
               <div class="months-custom" id="gList"></div>
             </div>
 
             <!-- Alertas -->
             <div class="set-pane" data-pane="alerts" hidden>
-              <div class="set-head"><h2>Alertas do parqu&#xed;metro</h2></div>
-              <div class="set-row"><div><b>Notifica&#xe7;&#xf5;es do Windows</b><span class="sub" id="notifStatus"></span></div><div class="row"><button id="notifTest">Testar</button><button class="primary" id="notifOn">Ativar</button></div></div>
-              <p class="sub">Aparecem mesmo com o Chrome minimizado, desde que a p&#xe1;gina esteja aberta. Se n&#xe3;o aparecerem, desliga o "N&#xe3;o incomodar" do Windows.</p>
+              <div class="set-head"><h2>Alertas do parquímetro</h2></div>
+              <div class="set-row"><div><b>Notificações do Windows</b><span class="sub" id="notifStatus"></span></div><div class="row"><button id="notifTest">Testar</button><button class="primary" id="notifOn">Ativar</button></div></div>
+              <p class="sub">Aparecem mesmo com o Chrome minimizado, desde que a página esteja aberta. Se não aparecerem, desliga o "Não incomodar" do Windows.</p>
             </div>
 
-            <!-- C&#xf3;pia de seguran&#xe7;a -->
+            <!-- Cópia de segurança -->
             <div class="set-pane" data-pane="backup" hidden>
-              <div class="set-head"><h2>C&#xf3;pia de seguran&#xe7;a</h2></div>
-              <p class="sub">Os dados ficam s&#xf3; neste navegador. Guarda uma c&#xf3;pia no PC de vez em quando.</p>
-              <div class="set-row"><div><b>Fazer c&#xf3;pia</b><span class="sub">Copia o texto e cola no Bloco de Notas, ou descarrega o ficheiro.</span></div><div class="row"><button id="saveFile">Descarregar .txt</button><button class="primary" id="exportBtn">Copiar texto</button></div></div>
-              <div class="set-row"><div><b>Restaurar c&#xf3;pia</b><span class="sub">Escolhe o ficheiro GestaoBackup.txt ou cola o texto em baixo.</span></div><div class="row"><label class="btn-file primary-file" for="openFile">Inserir ficheiro .txt<input type="file" id="openFile" accept=".txt,.json,text/plain,application/json"></label></div></div>
-              <div class="paste-row"><textarea id="backupText" rows="3" placeholder="Cola aqui o texto da c&#xf3;pia"></textarea><button id="importBtn">Restaurar do texto</button></div>
+              <div class="set-head"><h2>Cópia de segurança</h2></div>
+              <p class="sub">Os dados ficam só neste navegador. Guarda uma cópia no PC de vez em quando.</p>
+              <div class="set-row"><div><b>Fazer cópia</b><span class="sub">Copia o texto e cola no Bloco de Notas, ou descarrega o ficheiro.</span></div><div class="row"><button id="saveFile">Descarregar .txt</button><button class="primary" id="exportBtn">Copiar texto</button></div></div>
+              <div class="set-row"><div><b>Restaurar cópia</b><span class="sub">Escolhe o ficheiro GestaoBackup.txt ou cola o texto em baixo.</span></div><div class="row"><label class="btn-file primary-file" for="openFile">Inserir ficheiro .txt<input type="file" id="openFile" accept=".txt,.json,text/plain,application/json"></label></div></div>
+              <div class="paste-row"><textarea id="backupText" rows="3" placeholder="Cola aqui o texto da cópia"></textarea><button id="importBtn">Restaurar do texto</button></div>
               <span id="importMsg" class="sub"></span>
             </div>
 
             <!-- Limpar dados -->
             <div class="set-pane" data-pane="data" hidden>
               <div class="set-head"><h2>Limpar dados</h2></div>
-              <div class="set-row"><div><b>Limpar o m&#xea;s aberto</b><span class="sub">Apaga os valores dos indicadores do m&#xea;s que est&#xe1; aberto no Dashboard.</span></div><button class="btn-danger" id="resetMonth">Limpar m&#xea;s</button></div>
-              <div class="set-row"><div><b>Apagar tudo</b><span class="sub">Tarefas, indicadores e objetivos deste navegador. Faz uma c&#xf3;pia antes.</span></div><div class="row"><button class="ghost" id="wipeCancel" hidden>Cancelar</button><button class="btn-danger" id="wipeAll">Apagar tudo</button></div></div>
+              <div class="set-row"><div><b>Limpar o mês aberto</b><span class="sub">Apaga os valores dos indicadores do mês que está aberto no Dashboard.</span></div><button class="btn-danger" id="resetMonth">Limpar mês</button></div>
+              <div class="set-row"><div><b>Apagar tudo</b><span class="sub">Tarefas, indicadores e objetivos deste navegador. Faz uma cópia antes.</span></div><div class="row"><button class="ghost" id="wipeCancel" hidden>Cancelar</button><button class="btn-danger" id="wipeAll">Apagar tudo</button></div></div>
             </div>
           </div>
         </div>
@@ -603,21 +601,21 @@ const KEY='gestao-campo-v2';
 const uid=()=>Math.random().toString(36).slice(2,9);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const pct=v=>isFinite(v)?(v*100).toFixed(2).replace('.',',')+' %':'\u2014';
-const num=(v,d=2)=>isFinite(v)?v.toFixed(d).replace('.',','):'\u2014';
+const pct=v=>isFinite(v)?(v*100).toFixed(2).replace('.',',')+' %':'—';
+const num=(v,d=2)=>isFinite(v)?v.toFixed(d).replace('.',','):'—';
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const ymKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 const ptDate=d=>d?d.split('-').reverse().join('/'):'';
 function lastSaturday(d=new Date()){const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+1)%7));return iso(x)}
 function weekdaysIn(ym){const [y,m]=ym.split('-').map(Number);let n=0;for(let d=new Date(y,m-1,1);d.getMonth()===m-1;d.setDate(d.getDate()+1)){const w=d.getDay();if(w&&w<6)n++}return n}
 
-const emptyMonth=ym=>({diasTrab:weekdaysIn(ym),diasFeitos:0,k2:{h:{p:0,n:0,d:0},o:{p:0,n:0,d:0}},k6:{h:{f:0,q:0},o:{f:0,q:0}},man:{k1:'',k2:'',k6:'',k4:'',k3:'',k5:''},mgr:{k1:'',k2:'',k6:'',k4:'',k3:'',k5:''},horas:0,trat:0,k3:Array(11).fill(0),k5:{r:'',n:'',i:'',p:'',eq:'',at:''}});
+const emptyMonth=ym=>({diasTrab:weekdaysIn(ym),diasFeitos:0,k2:{h:{p:0,n:0,d:0},o:{p:0,n:0,d:0}},k6:{h:{f:0,q:0},o:{f:0,q:0}},man:{k1:'',k2:'',k6:'',k4:'',k3:'',k5:''},mgr:{k1:'',k2:'',k6:'',k4:'',k3:'',k5:''},horas:0,trat:0,k3:Array(11).fill(0),k5:{r:'',n:'',i:'',p:'',eq:'',at:'',mr:'',mn:'',mi:''}});
 const GOALS0={k1:{n:'',u:'%',dir:-1,t:[28.5,25,21,18]},k2:{n:'',u:'%',t:[65,72.5,80,87.5]},k6:{n:'',u:'%',t:[40,42.5,45,47.5]},k4:{n:'',u:'',t:[1.6,2,2.6,4]},k3:{n:'',u:'',t:[9,9.15,9.45,9.6]},k5:{n:'',u:'',t:[2.5,3,3.5,4]}};
-/* Nomes dos indicadores: definidos pelo utilizador, guardados s\u00f3 no navegador */
+/* Nomes dos indicadores: definidos pelo utilizador, guardados só no navegador */
 const DEFN={k1:'Indicador 1',k2:'Indicador 2',k3:'Indicador 3',k4:'Indicador 4',k5:'Resultado',k6:'Taxa extra'};
 function NM(k){const v=S&&S.names&&S.names[k];return (v&&String(v).trim())||DEFN[k]||k}
-function applyNames(){const h=document.getElementById('kpiHint');if(h)h.innerHTML=Object.values(S.names||{}).some(v=>v&&v.trim())?'Clica num indicador para o atualizar':'Ainda sem nomes. <a href="#" id="goNames" style="color:var(--accent);font-weight:700">Definir nomes \u203a</a>';const g=document.getElementById('goNames');if(g)g.onclick=e=>{e.preventDefault();showTab('cfg');document.querySelector('[data-sp=names]').click()};document.querySelectorAll('[data-nm]').forEach(e=>e.textContent=NM(e.dataset.nm))}
-/* convers\u00e3o de dados antigos para as chaves novas */
+function applyNames(){const h=document.getElementById('kpiHint');if(h)h.innerHTML=Object.values(S.names||{}).some(v=>v&&v.trim())?'Clica num indicador para o atualizar':'Ainda sem nomes. <a href="#" id="goNames" style="color:var(--accent);font-weight:700">Definir nomes ›</a>';const g=document.getElementById('goNames');if(g)g.onclick=e=>{e.preventDefault();showTab('cfg');document.querySelector('[data-sp=names]').click()};document.querySelectorAll('[data-nm]').forEach(e=>e.textContent=NM(e.dataset.nm))}
+/* conversão de dados antigos para as chaves novas */
 const OLDK=['cmU=','bnBz','aXZy','Zmg=','dnk=','aXFz'].map(x=>atob(x)),NEWK=['k1','k2','k3','k4','k5','k6'];
 function migKeys(o){if(!o||typeof o!=='object')return;OLDK.forEach((ok,i)=>{if(ok in o){if(!(NEWK[i] in o))o[NEWK[i]]=o[ok];delete o[ok]}})}
 function migrate(d){if(!d)return d;migKeys(d.goals);Object.values(d.goals||{}).forEach(g=>{if(g)g.n=''});
@@ -627,10 +625,10 @@ let S=null;
 const seed=()=>({names:{},goalsV:3,goals:JSON.parse(JSON.stringify(GOALS0)),tasks:[],org:{name:'',groups:[]},avarias:[],months:{},meterEnd:null,meterTotal:0});
 try{S=migrate(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 if(!S||!S.months)S=seed();
-S.org={name:'',groups:[]}; /* equipa removida: n\u00e3o guardar nomes nem emails */
+S.org={name:'',groups:[]}; /* equipa removida: não guardar nomes nem emails */
 if(!S.goals)S.goals=JSON.parse(JSON.stringify(GOALS0));
 if((S.goalsV||1)<3){S.goals=JSON.parse(JSON.stringify(GOALS0));S.goalsV=3;}
-/* Valores de exemplo para teste e simula\u00e7\u00e3o pessoal. N\u00e3o s\u00e3o crit\u00e9rios oficiais nem confirmados. */
+/* Valores de exemplo para teste e simulação pessoal. Não são critérios oficiais nem confirmados. */
 const PRESET={
  '2026-05':{k1:[28,24.75,22,18],k2:[60,72.5,80,87.5],k3:[9.10,9.30,9.45,9.60],k4:[1.80,2.10,2.80,4]},
  '2026-06':{k1:[29.5,25.5,22,18],k2:[65,72.5,80,87.5],k3:[9.10,9.30,9.45,9.60],k4:[1.80,2.10,2.80,4]},
@@ -646,14 +644,14 @@ S.goalsByMonth=S.goalsByMonth||{};if(!Object.keys(S.goalsByMonth).length)S.goals
 if(!S.goals.k1){S.goals={k1:JSON.parse(JSON.stringify(GOALS0.k1)),...S.goals}}
 Object.values(S.months||{}).forEach(m=>{m.man=m.man||{};m.mgr=m.mgr||{};if(m.k5&&m.k5.r!==''&&m.k5.r!=null&&(m.man.k1===''||m.man.k1==null)&&!m.mgr.k1)m.mgr.k1=String(m.k5.r)});
 S.avarias=(S.avarias||[]).filter(a=>'solic' in a||'ticket' in a);
-S.avarias=[]; /* as avarias nunca s\u00e3o guardadas: s\u00f3 existem enquanto a p\u00e1gina est\u00e1 aberta */
+S.avarias=[]; /* as avarias nunca são guardadas: só existem enquanto a página está aberta */
 try{localStorage.setItem(KEY,JSON.stringify({...S,avarias:[]}))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({...S,avarias:[]}))}catch(e){}}
 window.addEventListener('beforeunload',e=>{if(S.avarias&&S.avarias.length){e.preventDefault();e.returnValue=''}});
 function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2000)}
 
 /* Separadores */
-const TITLES={dash:'Dashboard',hist:'Hist\u00f3rico',av:'Avarias',cfg:'Configura\u00e7\u00f5es'};
+const TITLES={dash:'Dashboard',hist:'Histórico',av:'Avarias',cfg:'Configurações'};
 document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>showTab(b.dataset.goto));
 function showTab(t){
@@ -666,11 +664,11 @@ function showTab(t){
   window.scrollTo(0,0);
 }
 
-/* M\u00eas */
+/* Mês */
 let curYM=ymKey(new Date());
 const M=()=>{if(!S.months[curYM])S.months[curYM]=emptyMonth(curYM);return S.months[curYM]};
 function shiftMonth(k){const [y,m]=curYM.split('-').map(Number);curYM=ymKey(new Date(y,m-1+k,1));renderMonth()}
-$('mToday').onclick=()=>{curYM=ymKey(new Date());renderMonth();toast('De volta ao m\u00eas atual')};
+$('mToday').onclick=()=>{curYM=ymKey(new Date());renderMonth();toast('De volta ao mês atual')};
 $('mPrev').onclick=()=>shiftMonth(-1);$('mNext').onclick=()=>shiftMonth(1);
 function renderMonth(){
   $('mToday').hidden=curYM===ymKey(new Date());
@@ -679,24 +677,24 @@ function renderMonth(){
   fillCalcInputs();renderCalcs();
 }
 
-/* Parqu\u00edmetro */
+/* Parquímetro */
 let actx=null,beepTimer=null,warned=false;
 function audio(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}}
-function beep(){} /* sem som: alerta s\u00f3 visual e notifica\u00e7\u00e3o */
+function beep(){} /* sem som: alerta só visual e notificação */
 const hhmm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
 $('meterAt').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,4);e.target.value=d.length>2?d.slice(0,2)+':'+d.slice(2):d});
 function setMeterAt(){const raw=$('meterAt').value.replace(/\D/g,'');if(!raw){toast('Escreve a hora a que acaba o estacionamento, por exemplo 16:00');return}
   const h=raw.length<=2?+raw:+raw.slice(0,raw.length-2),mi=raw.length<=2?0:+raw.slice(-2);
-  if(h>23||mi>59){toast('Hora inv\u00e1lida. Usa o formato 24 horas, por exemplo 16:00');return}
+  if(h>23||mi>59){toast('Hora inválida. Usa o formato 24 horas, por exemplo 16:00');return}
   const v=String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0');$('meterAt').value=v;const d=new Date();d.setHours(h,mi,0,0);
-  if(d.getTime()<=Date.now()){toast('Essa hora j\u00e1 passou');return}
+  if(d.getTime()<=Date.now()){toast('Essa hora já passou');return}
   askNotif();stopAlarm();closeNotif();S.meterEnd=d.getTime();S.meterTotal=S.meterEnd-Date.now();warned=false;S.meterWarned=null;S.meterNotified=null;save();schedule();tick();
   toast('Aviso marcado para as '+v)}
 $('meterSet').onclick=setMeterAt;
 $('meterAt').onkeydown=e=>{if(e.key==='Enter')setMeterAt()};
 $('stopMeter').onclick=$('stopAlarm').onclick=()=>{S.meterEnd=null;save();stopAlarm();schedule();closeNotif();tick()};
-function startMeter(m){audio();askNotif();stopAlarm();closeNotif();S.meterEnd=Date.now()+m*60000;S.meterTotal=m*60000;warned=false;S.meterWarned=null;S.meterNotified=null;save();schedule();tick();toast('Parqu\u00edmetro: '+m+' min')}
-/* Alertas do Windows (notifica\u00e7\u00f5es do Chrome) */
+function startMeter(m){audio();askNotif();stopAlarm();closeNotif();S.meterEnd=Date.now()+m*60000;S.meterTotal=m*60000;warned=false;S.meterWarned=null;S.meterNotified=null;save();schedule();tick();toast('Parquímetro: '+m+' min')}
+/* Alertas do Windows (notificações do Chrome) */
 let lastNotif=null,tWarn=null,tEnd=null;
 const notifOK=()=>'Notification' in window&&Notification.permission==='granted';
 function askNotif(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().then(renderNotifStatus)}catch(e){}}
@@ -705,28 +703,28 @@ function closeNotif(){try{lastNotif&&lastNotif.close()}catch(e){}lastNotif=null}
 function schedule(){clearTimeout(tWarn);clearTimeout(tEnd);if(!S.meterEnd)return;const left=S.meterEnd-Date.now();
   if(left-5*60000>0)tWarn=setTimeout(tick,left-5*60000+50);if(left>0)tEnd=setTimeout(tick,left+50)}
 function renderNotifStatus(){const el=$('notifStatus');if(!el)return;
-  if(!('Notification' in window)){el.textContent='Este navegador n\u00e3o suporta alertas.';return}
+  if(!('Notification' in window)){el.textContent='Este navegador não suporta alertas.';return}
   const p=Notification.permission;
-  el.innerHTML=p==='granted'?'<span class="up">Ativos.</span> O Windows mostra um alerta aos 5 minutos e quando o tempo acaba.':p==='denied'?'<span class="down">Bloqueados.</span> Clica no cadeado ao lado do endere\u00e7o, em Notifica\u00e7\u00f5es escolhe Permitir e recarrega a p\u00e1gina.':'Ainda n\u00e3o ativados. Clica em Ativar alertas.'}
+  el.innerHTML=p==='granted'?'<span class="up">Ativos.</span> O Windows mostra um alerta aos 5 minutos e quando o tempo acaba.':p==='denied'?'<span class="down">Bloqueados.</span> Clica no cadeado ao lado do endereço, em Notificações escolhe Permitir e recarrega a página.':'Ainda não ativados. Clica em Ativar alertas.'}
 function stopAlarm(){clearInterval(beepTimer);beepTimer=null;$('stopAlarm').hidden=true}
 function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0')}
 function tick(){
   {const h=Math.floor(Date.now()/3600000);if(h!==quipHour){quipHour=h;renderCalcs()}}
   const mt=$('meter');mt.classList.remove('low','done');
   setFav(!S.meterEnd?'ok':S.meterEnd-Date.now()<=0?'done':S.meterEnd-Date.now()<=5*60000?'low':'ok');
-  if(!S.meterEnd){$('meterTime').textContent='--:--';$('meterEnd').textContent='';$('meterBar').style.width='0';document.title='Gest\u00e3o';return}
+  if(!S.meterEnd){$('meterTime').textContent='--:--';$('meterEnd').textContent='';$('meterBar').style.width='0';document.title='Gestão';return}
   const left=S.meterEnd-Date.now();
   $('meterEnd').textContent='';const hm=hhmm(new Date(S.meterEnd));if(document.activeElement!==$('meterAt')&&$('meterAt').value!==hm)$('meterAt').value=hm;
   if(left<=0){
-    mt.classList.add('done');$('meterTime').textContent='00:00';$('meterBar').style.width='100%';document.title='\u23f0 Parqu\u00edmetro!';
-    if(S.meterNotified!==S.meterEnd){S.meterNotified=S.meterEnd;save();notify('\u23f0 Parqu\u00edmetro: o tempo acabou','Acabou \u00e0s '+new Date(S.meterEnd).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})+'. Clica para abrir a Gest\u00e3o.',true)}
+    mt.classList.add('done');$('meterTime').textContent='00:00';$('meterBar').style.width='100%';document.title='⏰ Parquímetro!';
+    if(S.meterNotified!==S.meterEnd){S.meterNotified=S.meterEnd;save();notify('⏰ Parquímetro: o tempo acabou','Acabou às '+new Date(S.meterEnd).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})+'. Clica para abrir a Gestão.',true)}
     if(!beepTimer){$('stopAlarm').hidden=false;beepTimer=setInterval(()=>{beep(988);setTimeout(()=>beep(740),260)},1200)}
     return;
   }
-  if(left<=5*60000){mt.classList.add('low');if(!warned){warned=true;beep(660,300);toast('Parqu\u00edmetro: faltam 5 minutos')}if(S.meterWarned!==S.meterEnd){S.meterWarned=S.meterEnd;save();notify('Parqu\u00edmetro: faltam 5 minutos','Acaba \u00e0s '+new Date(S.meterEnd).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})+'.',false)}}
+  if(left<=5*60000){mt.classList.add('low');if(!warned){warned=true;beep(660,300);toast('Parquímetro: faltam 5 minutos')}if(S.meterWarned!==S.meterEnd){S.meterWarned=S.meterEnd;save();notify('Parquímetro: faltam 5 minutos','Acaba às '+new Date(S.meterEnd).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})+'.',false)}}
   $('meterTime').textContent=fmt(left);
   $('meterBar').style.width=(100*(1-left/(S.meterTotal||left)))+'%';
-  document.title=fmt(left)+' \u00b7 Gest\u00e3o';
+  document.title=fmt(left)+' · Gestão';
 }
 setInterval(tick,1000);
 schedule();
@@ -735,10 +733,10 @@ schedule();
 let editTask=null;
 function saveTaskEdit(){if(!editTask)return;const i=$('tke-'+editTask),t=S.tasks.find(x=>x.id===editTask);editTask=null;if(i&&t){const v=i.value.trim();if(v){t.text=v;save();toast('Tarefa atualizada')}}renderTasks()}
 function renderTasks(){
-  const l=$('taskList');const open=S.tasks.filter(t=>!t.done).length;$('taskCount').textContent=S.tasks.length?open+' por fazer \u00b7 '+(S.tasks.length-open)+' feitas':'';
+  const l=$('taskList');const open=S.tasks.filter(t=>!t.done).length;$('taskCount').textContent=S.tasks.length?open+' por fazer · '+(S.tasks.length-open)+' feitas':'';
   if(!S.tasks.length){l.innerHTML='<li class="empty">Sem tarefas.</li>';return}
   const sorted=[...S.tasks.filter(t=>!t.done),...S.tasks.filter(t=>t.done)];
-  l.innerHTML=sorted.map(t=>`<li class="${t.done?'done':''}"><input type="checkbox" id="tk-${t.id}" data-id="${t.id}" ${t.done?'checked':''} aria-label="Feita">${editTask===t.id?`<input class="tk-edit" id="tke-${t.id}" data-edit="${t.id}" value="${esc(t.text)}" aria-label="Editar tarefa"><button class="icon ok" data-save="${t.id}" aria-label="Guardar" title="Guardar">\u2713</button>`:`<span class="txt" data-dbl="${t.id}" title="Duplo clique para editar">${esc(t.text)}</span><button class="icon ed" data-ed="${t.id}" aria-label="Editar" title="Editar">\u270e</button>`}<button class="icon" data-del="${t.id}" aria-label="Apagar" title="Apagar">\u00d7</button></li>`).join('');
+  l.innerHTML=sorted.map(t=>`<li class="${t.done?'done':''}"><input type="checkbox" id="tk-${t.id}" data-id="${t.id}" ${t.done?'checked':''} aria-label="Feita">${editTask===t.id?`<input class="tk-edit" id="tke-${t.id}" data-edit="${t.id}" value="${esc(t.text)}" aria-label="Editar tarefa"><button class="icon ok" data-save="${t.id}" aria-label="Guardar" title="Guardar">✓</button>`:`<span class="txt" data-dbl="${t.id}" title="Duplo clique para editar">${esc(t.text)}</span><button class="icon ed" data-ed="${t.id}" aria-label="Editar" title="Editar">✎</button>`}<button class="icon" data-del="${t.id}" aria-label="Apagar" title="Apagar">×</button></li>`).join('');
   if(editTask){const i=$('tke-'+editTask);if(i){i.focus();i.select()}}
 }
 $('taskList').onchange=e=>{const t=S.tasks.find(x=>x.id===e.target.dataset.id);if(t){t.done=e.target.checked;save();renderTasks()}};
@@ -752,8 +750,8 @@ $('taskList').addEventListener('focusout',e=>{if(!e.target.dataset.edit)return;s
 $('taskForm').onsubmit=e=>{e.preventDefault();const v=$('taskInput').value.trim();if(!v)return;S.tasks.unshift({id:uid(),text:v,done:false});$('taskInput').value='';save();renderTasks()};
 $('clearDone').onclick=()=>{S.tasks=S.tasks.filter(t=>!t.done);save();renderTasks()};
 
-/* Configura\u00e7\u00f5es */
-const MESES=['janeiro','fevereiro','mar\u00e7o','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+/* Configurações */
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 let gYM=null;
 const pnum=v=>parseFloat(String(v).replace(',','.'));
 const ORDK=['k1','k2','k3','k4','k5','k6'];
@@ -769,42 +767,42 @@ function renderGoals(){
   $('gMonth').innerHTML=MESES.map((n,i)=>`<option value="${i+1}" ${i+1===gm?'selected':''}>${n}</option>`).join('');
   const tgt=gTarget(),src=goalsSrc(gYM);
   $('gEmpty').hidden=!!tgt;$('gTable').hidden=!tgt;$('gMonthActs').hidden=!tgt;
-  $('gState').innerHTML=tgt?`<b class="up">\u25cf</b> ${MESES[gm-1]} ${gy} tem objetivos pr\u00f3prios`:`<b class="down">\u25cf</b> ${MESES[gm-1]} ${gy} sem objetivos`;
-  if(!tgt){$('gEmptyMsg').innerHTML=src?`Este m\u00eas ainda n\u00e3o tem objetivos. Por agora est\u00e1 a usar os de <b style="text-transform:capitalize">${mLabel(src)}</b>.`:'Este m\u00eas ainda n\u00e3o tem objetivos.';
+  $('gState').innerHTML=tgt?`<b class="up">●</b> ${MESES[gm-1]} ${gy} tem objetivos próprios`:`<b class="down">●</b> ${MESES[gm-1]} ${gy} sem objetivos`;
+  if(!tgt){$('gEmptyMsg').innerHTML=src?`Este mês ainda não tem objetivos. Por agora está a usar os de <b style="text-transform:capitalize">${mLabel(src)}</b>.`:'Este mês ainda não tem objetivos.';
     $('gFrom').innerHTML=monthOpts(gYM);if(src)$('gFrom').value=src}
   else{$('gFrom2').innerHTML=monthOpts(gYM);
     ORDK.forEach(k=>{if(!tgt[k])tgt[k]=JSON.parse(JSON.stringify(S.goals[k]||GOALS0[k]))});
     $('goalRows').innerHTML=ORDK.map(k=>{const g=tgt[k],lo=g.dir<0,f=v=>String(v).replace('.',',');
       const inp=(i,pre)=>`<span class="gpre">${pre}</span><input type="text" inputmode="decimal" data-gk="${k}" data-gi="${i}" value="${f(g.t[i])}" aria-label="${esc(NM(k))} limite ${i+1}">`;
-      return `<tr><td>${esc(NM(k))}<select class="gdir" data-gk="${k}" data-gdir="1" aria-label="Sentido"><option value="1" ${lo?'':'selected'}>Maior \u00e9 melhor</option><option value="-1" ${lo?'selected':''}>Menor \u00e9 melhor</option></select></td>
-        <td>${inp(0,lo?'\u2265':'<')}</td>${g.t.map((v,i)=>`<td>${inp(i,lo?'<':'\u2265')}</td>`).join('')}</tr>`}).join('')}
+      return `<tr><td>${esc(NM(k))}<select class="gdir" data-gk="${k}" data-gdir="1" aria-label="Sentido"><option value="1" ${lo?'':'selected'}>Maior é melhor</option><option value="-1" ${lo?'selected':''}>Menor é melhor</option></select></td>
+        <td>${inp(0,lo?'≥':'<')}</td>${g.t.map((v,i)=>`<td>${inp(i,lo?'<':'≥')}</td>`).join('')}</tr>`}).join('')}
   const keys=Object.keys(S.goalsByMonth).sort().reverse();
   $('gList').innerHTML=keys.length?'<span class="sub">Meses com objetivos:</span> '+keys.map(ym=>`<button class="mchip${ym===gYM?' on':''}" data-gym="${ym}">${mLabel(ym)}</button>`).join(''):'';
-  $('goalsSum').textContent=keys.length+(keys.length===1?' m\u00eas configurado':' meses configurados');
+  $('goalsSum').textContent=keys.length+(keys.length===1?' mês configurado':' meses configurados');
 }
 const copyGoals=from=>JSON.parse(JSON.stringify(from==='__base'?GOALS0:S.goalsByMonth[from]));
 const afterGoals=msg=>{save();renderGoals();renderCalcs();renderHist();toast(msg)};
 $('gYear').onchange=$('gMonth').onchange=()=>{gYM=$('gYear').value+'-'+String($('gMonth').value).padStart(2,'0');renderGoals()};
 $('gList').onclick=e=>{const ym=e.target.dataset.gym;if(!ym)return;gYM=ym;renderGoals()};
-$('gCreate').onclick=()=>{const f=$('gFrom').value;S.goalsByMonth[gYM]=copyGoals(f);afterGoals('Objetivos de '+mLabel(gYM)+' criados'+(f==='__base'?'':' a partir de '+mLabel(f))+'. J\u00e1 os podes alterar.')};
-$('gCopy').onclick=()=>{const f=$('gFrom2').value;S.goalsByMonth[gYM]=copyGoals(f);afterGoals('Objetivos substitu\u00eddos pelos de '+(f==='__base'?'valores base':mLabel(f)))};
+$('gCreate').onclick=()=>{const f=$('gFrom').value;S.goalsByMonth[gYM]=copyGoals(f);afterGoals('Objetivos de '+mLabel(gYM)+' criados'+(f==='__base'?'':' a partir de '+mLabel(f))+'. Já os podes alterar.')};
+$('gCopy').onclick=()=>{const f=$('gFrom2').value;S.goalsByMonth[gYM]=copyGoals(f);afterGoals('Objetivos substituídos pelos de '+(f==='__base'?'valores base':mLabel(f)))};
 let gRemArm=false;
-$('gRemove').onclick=e=>{if(!gRemArm){gRemArm=true;e.target.textContent='Clica de novo para apagar';setTimeout(()=>{gRemArm=false;e.target.textContent='Apagar objetivos deste m\u00eas'},3000);return}
+$('gRemove').onclick=e=>{if(!gRemArm){gRemArm=true;e.target.textContent='Clica de novo para apagar';setTimeout(()=>{gRemArm=false;e.target.textContent='Apagar objetivos deste mês'},3000);return}
   gRemArm=false;delete S.goalsByMonth[gYM];afterGoals('Objetivos de '+mLabel(gYM)+' apagados')};
 $('goalRows').onchange=e=>{const t=e.target,tgt=gTarget();if(!tgt||!t.dataset.gk)return;const g=tgt[t.dataset.gk];
   if(t.dataset.gdir){g.dir=+t.value;afterGoals('Sentido atualizado. Confirma os limites dos graus.');return}
-  const v=pnum(t.value);if(!isFinite(v)){toast('Valor inv\u00e1lido');renderGoals();return}
+  const v=pnum(t.value);if(!isFinite(v)){toast('Valor inválido');renderGoals();return}
   g.t[+t.dataset.gi]=v;const ok=g.t.every((x,i)=>i===0||(g.dir<0?x<=g.t[i-1]:x>=g.t[i-1]));
-  afterGoals(ok?'Objetivo guardado':'Guardado, mas aten\u00e7\u00e3o: os valores dos graus devem ir '+(g.dir<0?'diminuindo':'aumentando'))};
+  afterGoals(ok?'Objetivo guardado':'Guardado, mas atenção: os valores dos graus devem ir '+(g.dir<0?'diminuindo':'aumentando'))};
 $('setNav').onclick=e=>{const b=e.target.closest('[data-sp]');if(!b)return;document.querySelectorAll('#setNav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.set-pane').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.sp)};
-const NROLE={k1:'Componente \u00b7 20% \u00b7 menor \u00e9 melhor',k2:'Componente \u00b7 30%',k3:'Componente \u00b7 20%',k4:'Componente \u00b7 30%',k5:'Resultado final (soma ponderada)',k6:'Taxa \u00e0 parte, fora do resultado'};
+const NROLE={k1:'Componente · 20% · menor é melhor',k2:'Componente · 30%',k3:'Componente · 20%',k4:'Componente · 30%',k5:'Resultado final (soma ponderada)',k6:'Taxa à parte, fora do resultado'};
 function renderNames(){$('nameRows').innerHTML=['k1','k2','k3','k4','k5','k6'].map(k=>`<div class="set-row"><div><b>${DEFN[k]}</b><span class="sub">${NROLE[k]}</span></div><input class="nm-in" id="nm-${k}" data-nmk="${k}" maxlength="30" placeholder="${DEFN[k]}" value="${esc((S.names||{})[k]||'')}" autocomplete="off"></div>`).join('')}
 $('nameRows').addEventListener('input',e=>{const k=e.target.dataset.nmk;if(!k)return;S.names=S.names||{};S.names[k]=e.target.value;save();applyNames();renderCalcs();renderHist()});
 function renderCfg(){renderNames();
   renderGoals();renderNotifStatus();
 }
 $('notifOn').onclick=()=>{if(!('Notification' in window))return;Notification.requestPermission().then(()=>{renderNotifStatus();if(notifOK())toast('Alertas ativados')})};
-$('notifTest').onclick=()=>{if(!notifOK()){toast('Ativa primeiro os alertas');return}notify('Parqu\u00edmetro: teste','Assim aparece o alerta quando o tempo acabar.',false)};
+$('notifTest').onclick=()=>{if(!notifOK()){toast('Ativa primeiro os alertas');return}notify('Parquímetro: teste','Assim aparece o alerta quando o tempo acabar.',false)};
 
 /* Calculadoras */
 $('k3Grid').innerHTML=Array.from({length:11},(_,i)=>`<label for="k3-${i}" class="${i>=9?'hi':i<=6?'lo':''}">${i}<input id="k3-${i}" data-k3="${i}" type="number" min="0"></label>`).join('');
@@ -821,7 +819,7 @@ $('tab-calc').addEventListener('input',e=>{
   const t=e.target;
   if(t.dataset.mgr){M().mgr=M().mgr||{};M().mgr[t.dataset.mgr]=t.value;save();renderCalcs();return}
   if(t.dataset.man){const k=t.dataset.man;M().man=M().man||{};M().man[k]=t.value===''?'':parseFloat(t.value);save();renderCalcs();return}
-  {const card=t.closest('.calc');if(card&&(t.dataset.k||t.dataset.k3)&&t.value!==''){const k=card.dataset.calc,mm=M();mm.man=mm.man||{};if(mm.man[k]!==''&&mm.man[k]!=null){mm.man[k]='';const mi=card.querySelector('[data-man]');if(mi)mi.value='';toast('Valor manual apagado: a usar o c\u00e1lculo autom\u00e1tico')}}}
+  {const card=t.closest('.calc');if(card&&(t.dataset.k||t.dataset.k3)&&t.value!==''){const k=card.dataset.calc,mm=M();mm.man=mm.man||{};if(mm.man[k]!==''&&mm.man[k]!=null){mm.man[k]='';const mi=card.querySelector('[data-man]');if(mi)mi.value='';toast('Valor manual apagado: a usar o cálculo automático')}}}
   if(t.dataset.k){setK(M(),t.dataset.k,t.dataset.k.startsWith('k5')?(t.value===''?'':parseFloat(t.value)):(parseFloat(t.value)||0))}
   else if(t.dataset.k3){M().k3[+t.dataset.k3]=parseInt(t.value)||0}
   else return;
@@ -830,10 +828,11 @@ $('tab-calc').addEventListener('input',e=>{
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{
   const m=M()[b.dataset.close];Object.keys(m.h).forEach(f=>{m.o[f]+=m.h[f];m.h[f]=0});save();fillCalcInputs();renderCalcs();toast('Dia fechado')});
 let resetArmed=false;
-$('resetMonth').onclick=e=>{if(!resetArmed){resetArmed=true;e.target.textContent='Confirmar';setTimeout(()=>{resetArmed=false;e.target.textContent='Limpar m\u00eas'},3000);return}
-  S.months[curYM]=emptyMonth(curYM);resetArmed=false;e.target.textContent='Limpar m\u00eas';save();renderMonth();toast('M\u00eas limpo')};
+$('resetMonth').onclick=e=>{if(!resetArmed){resetArmed=true;e.target.textContent='Confirmar';setTimeout(()=>{resetArmed=false;e.target.textContent='Limpar mês'},3000);return}
+  S.months[curYM]=emptyMonth(curYM);resetArmed=false;e.target.textContent='Limpar mês';save();renderMonth();toast('Mês limpo')};
 const manV=(m,k)=>{const v=(m.man||{})[k];return v!==''&&v!=null&&isFinite(v)?+v:null};
-function v5Of(m,c){const mv=manV(m,'k5');if(mv!=null)return mv;const rr=gradeOf('k1',c.eff.k1),n=gradeOf('k2',c.eff.k2),i=gradeOf('k3',c.eff.k3);const xs=[rr||'',n||'',i||'',m.k5.p,m.k5.eq];
+const ovG=v=>{const x=+v;return v!==''&&v!=null&&isFinite(x)&&x>=1&&x<=5?x:0};
+function v5Of(m,c){const mv=manV(m,'k5');if(mv!=null)return mv;const rr=ovG(m.k5.mr)||gradeOf('k1',c.eff.k1),n=ovG(m.k5.mn)||gradeOf('k2',c.eff.k2),i=ovG(m.k5.mi)||gradeOf('k3',c.eff.k3);const xs=[rr||'',n||'',i||'',m.k5.p,m.k5.eq];
   if(!xs.every(x=>x!==''&&x!=null&&isFinite(x)))return NaN;const v=(rr*0.2+n*0.3+i*0.2+(+m.k5.p)*0.3)*0.85+(+m.k5.eq)*0.15;return Math.round(v*100+1e-6)/100}
 const pctOf=x=>{const t=x.p+x.n+x.d;return{t,r:t?(x.p-x.d)/t:NaN}};
 function calcAll(){return calcFor(M())}
@@ -855,8 +854,8 @@ const goalsSrc=ym=>{const gb=S.goalsByMonth||{};if(gb[ym])return ym;const ks=Obj
 const mgrOf=(k,o=GO)=>{const x=o&&o[k];return x!==''&&x!=null&&isFinite(x)?Math.min(5,Math.max(1,Math.round(+x))):0};
 function gradeOf(k,v){const fx=mgrOf(k);if(fx)return fx;const g=GG()[k]||S.goals[k];if(!g||!isFinite(v))return 0;return 1+(g.dir<0?g.t.filter(x=>v<x).length:g.t.filter(x=>v>=x).length)}
 function stateOf(k,v){const n=gradeOf(k,v);return n?'g'+n:'none'}
-const WORD=['Sem dados','Muito mau','Mau','Razo\u00e1vel','Bom','Excelente'];
-const LBL={none:'Sem dados',g1:'Grau 1 \u00b7 Muito mau',g2:'Grau 2 \u00b7 Mau',g3:'Grau 3 \u00b7 Razo\u00e1vel',g4:'Grau 4 \u00b7 Bom',g5:'Grau 5 \u00b7 Excelente'};
+const WORD=['Sem dados','Muito mau','Mau','Razoável','Bom','Excelente'];
+const LBL={none:'Sem dados',g1:'Grau 1 · Muito mau',g2:'Grau 2 · Mau',g3:'Grau 3 · Razoável',g4:'Grau 4 · Bom',g5:'Grau 5 · Excelente'};
 function face(st){
   const eyes='<circle class="e" cx="11.5" cy="13" r="1.8"/><circle class="e" cx="20.5" cy="13" r="1.8"/>';
   const m={g1:'<path class="m" d="M10.5 23.5 Q16 17 21.5 23.5"/><path class="m" d="M9 9.5 L13 11 M23 9.5 L19 11"/>',g2:'<path class="m" d="M11 22.5 Q16 19 21 22.5"/>',g3:'<path class="m" d="M11 21 H21"/>',g4:'<path class="m" d="M11 19.5 Q16 24 21 19.5"/>',g5:'<path class="mo" d="M9.5 18.5 Q16 28 22.5 18.5 Z"/>',none:'<path class="m" d="M12 21 H20"/>'}[st];
@@ -872,7 +871,7 @@ function needFor(k){const c=calcAll(),m=c.m,g=GG()[k];if(c.isMan[k]||mgrOf(k))re
     if(n>1){const L=g.t[n-2];o.down=Math.max(0,Math.floor(Sm/L-N+1e-9));o.downTxt=o.down?`Aguentas ${o.down} nota${o.down>1?'s':''} 0 sem descer de grau`:'Uma nota 0 agora e desces de grau'}
     return o}
   return null}
-function goalTxt(k,v){if(mgrOf(k))return'Grau definido \u00e0 m\u00e3o';const nd=needFor(k);if(nd&&nd.upTxt&&gradeOf(k,v)<5)return nd.upTxt;const g=GG()[k]||S.goals[k],n=gradeOf(k,v),lo=g.dir<0;if(!n)return'Grau 5 '+(lo?'abaixo de ':'a partir de ')+fmtG(k,g.t[3]);if(n===5)return'Grau m\u00e1ximo';
+function goalTxt(k,v){if(mgrOf(k))return'Grau definido à mão';const nd=needFor(k);if(nd&&nd.upTxt&&gradeOf(k,v)<5)return nd.upTxt;const g=GG()[k]||S.goals[k],n=gradeOf(k,v),lo=g.dir<0;if(!n)return'Grau 5 '+(lo?'abaixo de ':'a partir de ')+fmtG(k,g.t[3]);if(n===5)return'Grau máximo';
   const next=g.t[n-1],d=Math.abs(next-v);return `Grau ${n+1} ${lo?'abaixo de':'a partir de'} ${fmtG(k,next)} (${lo?(d>0?'desce '+String(+d.toFixed(2)).replace('.',',')+(g.u?' '+g.u:''):'tem de ficar abaixo'):'faltam '+String(+d.toFixed(2)).replace('.',',')+(g.u?' '+g.u:'')})`}
 /* Janela das calculadoras */
 const CNAME=new Proxy({},{get:(o,k)=>NM(k)});
@@ -882,8 +881,8 @@ function openCalc(k){openKey=k;document.querySelectorAll('#tab-calc .calc').forE
 function closeCalc(){if($('tab-calc').hidden)return;$('tab-calc').hidden=true;const k=openKey;openKey=null;return k}
 const MANU={k1:['%','ex.: 8,5'],k2:['%','ex.: 72,5'],k6:['%','ex.: 45,2'],k4:['','ex.: 2,3'],k3:['','ex.: 9,3'],k5:['','ex.: 3,1']};
 document.querySelectorAll('#tab-calc .calc').forEach(c=>{
-  {const k=c.dataset.calc,[u,ph]=MANU[k];c.querySelector('.big').insertAdjacentHTML('beforebegin',`<div class="man-row"><label class="f" for="man-${k}">${k==='k1'?'Taxa do m\u00eas':'Resultado manual'}${u?' ('+u+')':''}<input id="man-${k}" data-man="${k}" type="number" step="0.01" placeholder="${ph}"></label><span class="sub">${k==='k1'?'Escreve a taxa do m\u00eas. Se quiseres, fixa tamb\u00e9m o grau.':'Escreve o resultado se n\u00e3o quiseres preencher os campos acima (preench\u00ea-los apaga o valor manual). O grau manual fica fixo mesmo que os crit\u00e9rios mudem.'}</span><span class="man-badge">\u270e A usar valor manual</span><label class="f" for="mgr-${k}">Grau manual<select id="mgr-${k}" data-mgr="${k}"><option value="">Autom\u00e1tico</option>${[1,2,3,4,5].map(n=>`<option value="${n}">Grau ${n}</option>`).join('')}</select></label></div>`)}
-  c.querySelector('.ch').insertAdjacentHTML('beforeend','<button class="x-close" data-xclose aria-label="Fechar">\u00d7</button>');
+  {const k=c.dataset.calc,[u,ph]=MANU[k];c.querySelector('.big').insertAdjacentHTML('beforebegin',`<div class="man-row"><label class="f" for="man-${k}">${k==='k1'?'Taxa do mês':'Resultado manual'}${u?' ('+u+')':''}<input id="man-${k}" data-man="${k}" type="number" step="0.01" placeholder="${ph}"></label><span class="sub">${k==='k1'?'Escreve a taxa do mês. Se quiseres, fixa também o grau.':'Escreve o resultado se não quiseres preencher os campos acima (preenchê-los apaga o valor manual). O grau manual fica fixo mesmo que os critérios mudem.'}</span><span class="man-badge">✎ A usar valor manual</span><label class="f" for="mgr-${k}">Grau manual<select id="mgr-${k}" data-mgr="${k}"><option value="">Automático</option>${[1,2,3,4,5].map(n=>`<option value="${n}">Grau ${n}</option>`).join('')}</select></label></div>`)}
+  c.querySelector('.ch').insertAdjacentHTML('beforeend','<button class="x-close" data-xclose aria-label="Fechar">×</button>');
   let a=c.querySelector('.calc-acts');if(!a){a=document.createElement('div');a.className='calc-acts';c.appendChild(a)}
   a.insertAdjacentHTML('beforeend','<button class="primary" data-upd>Atualizar</button>');
 });
@@ -897,26 +896,26 @@ $('tab-calc').addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCalc();if(e.key==='Enter'&&openKey&&e.target.matches('#tab-calc input'))document.querySelector(`#tab-calc .calc[data-calc="${openKey}"] [data-upd]`).click()});
 /* Dia / noite */
-/* \u00cdcone do separador */
+/* Ícone do separador */
 function favSvg(bg){return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${bg}"/><rect x="13" y="34" width="9" height="17" rx="2.5" fill="#fff" opacity=".75"/><rect x="27.5" y="24" width="9" height="27" rx="2.5" fill="#fff" opacity=".9"/><rect x="42" y="13" width="9" height="38" rx="2.5" fill="#fff"/></svg>`)}
 let favState='';function setFav(st){if(st===favState)return;favState=st;$('favicon').href=favSvg(st==='done'?'#C62F2F':st==='low'?'#D98A00':'#0B6BD3')}
 setFav('ok');
 
-/* Coment\u00e1rios por grau */
+/* Comentários por grau */
 const QUIPS={
- 1:['Este resultado precisa de um reset de f\u00e1brica.','At\u00e9 o router do cliente tem melhor sinal que este n\u00famero.','LOS total. Nem luz ao fundo da fibra.'],
- 2:['A piscar a vermelho, como a ONT sem fibra.','A subir devagarinho, \u00e0 velocidade do ADSL.','Mais um empurr\u00e3o e sais do laranja.'],
- 3:['Nem carne nem peixe.','Sinal est\u00e1vel, mas sem 5 GHz.','Na m\u00e9dia, como o Wi\u2011Fi do vizinho.'],
- 4:['Bom trabalho! J\u00e1 cheira a pr\u00e9mio.','Est\u00e1s em forma, quase fibra pura.','O supervisor sorri quando v\u00ea isto.'],
- 5:['\u00c9s uma m\u00e1quina! \u{1f525}','100 Gbps de compet\u00eancia.','N\u00edvel lenda. Emoldura isto.']};
+ 1:['Este resultado precisa de um reset de fábrica.','Até o router do cliente tem melhor sinal que este número.','LOS total. Nem luz ao fundo da fibra.'],
+ 2:['A piscar a vermelho, como a ONT sem fibra.','A subir devagarinho, à velocidade do ADSL.','Mais um empurrão e sais do laranja.'],
+ 3:['Nem carne nem peixe.','Sinal estável, mas sem 5 GHz.','Na média, como o Wi‑Fi do vizinho.'],
+ 4:['Bom trabalho! Já cheira a prémio.','Estás em forma, quase fibra pura.','O supervisor sorri quando vê isto.'],
+ 5:['És uma máquina! 🔥','100 Gbps de competência.','Nível lenda. Emoldura isto.']};
 /* 3 frases por grau, muda de hora a hora */
-function quip(k,n){if(!n)return'Sem n\u00fameros ainda. Mete l\u00e1 os valores, que eu n\u00e3o adivinho.';
+function quip(k,n){if(!n)return'Sem números ainda. Mete lá os valores, que eu não adivinho.';
   return QUIPS[n][Math.floor(Date.now()/3600000)%3]}
 let quipHour=Math.floor(Date.now()/3600000);
-const POP={g1:'\u{1f480}',g2:'\u{1f62c}',g3:'\u{1f937}',g4:'\u{1f44d}',g5:'\u{1f525}',none:'\u{1f4a4}'};
+const POP={g1:'💀',g2:'😬',g3:'🤷',g4:'👍',g5:'🔥',none:'💤'};
 const steps=(st,n)=>`<span class="steps s-${st}">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
 function verdict(id,k,v){const st=stateOf(k,v);const el=$(id);el.className='verdict s-'+st;const nd=needFor(k);
-  el.innerHTML=face(st)+`<span class="vt"><b>${LBL[st]}</b><small>${goalTxt(k,v)}${nd&&nd.downTxt?' \u00b7 '+nd.downTxt:''}</small></span>`;
+  el.innerHTML=face(st)+`<span class="vt"><b>${LBL[st]}</b><small>${goalTxt(k,v)}${nd&&nd.downTxt?' · '+nd.downTxt:''}</small></span>`;
   const row=el.closest('.big');row.className='big s-'+st;el.closest('.calc').className=el.closest('.calc').className.replace(/ s-\w+/g,'')+' s-'+st;return st}
 function distBar(bar,leg,parts){const tot=parts.reduce((a,p)=>a+p.v,0);
   $(bar).innerHTML=tot?parts.map(p=>`<i class="${p.c}" style="width:${p.v/tot*100}%" title="${p.l}: ${p.v}"></i>`).join(''):'';
@@ -928,15 +927,16 @@ function renderCalcs(){
   set('k2-t-p',m.k2.h.p+m.k2.o.p);set('k2-t-n',m.k2.h.n+m.k2.o.n);set('k2-t-d',m.k2.h.d+m.k2.o.d);set('k2-t-t',c.nt.t);set('k2-t-r',pct(c.nt.r));
   set('k6-t-f',c.k6.f);set('k6-t-q',c.k6.q);set('k6-o-r',pct(c.k6.o));set('k6-h-r',pct(c.k6.h));
   const up=isFinite(c.k6.t)&&isFinite(c.k6.o)&&c.k6.t!==c.k6.o?(c.k6.t>c.k6.o):null;
-  $('k6-t-r').innerHTML=pct(c.k6.t)+(up===null?'':` <span class="${up?'up':'down'}">${up?'\u25b2':'\u25bc'}</span>`);
+  $('k6-t-r').innerHTML=pct(c.k6.t)+(up===null?'':` <span class="${up?'up':'down'}">${up?'▲':'▼'}</span>`);
   set('k4-r',num(c.eff.k4,2));
   set('k3-r',num(c.eff.k3,2));set('k3-n',c.n3+' respostas');
   const eq=m.k5.eq,at=m.k5.at;
-  if(eq!==''&&at!==''){const d=at-eq;$('k5-cmp').innerHTML=`<span class="${d>=0?'up':'down'}">${d>=0?'+':''}${num(d,2)}</span>`}else set('k5-cmp','\u2014');
-  const v2=c.eff.k2,v6=c.eff.k6,P2=v=>isFinite(v)?num(v,2)+' %':'\u2014';
-  const gR=gradeOf('k1',c.eff.k1);m.k5.r=gR||'';$('k5-r').value=gR||'';
-  const gN=gradeOf('k2',v2),gI=gradeOf('k3',c.eff.k3);m.k5.n=gN||'';m.k5.i=gI||'';$('k5-n').value=gN||'';$('k5-i').value=gI||'';
-  const gP=gradeOf('k4',c.eff.k4);$('k5-p').placeholder=gP?'Sugest\u00e3o: '+gP:'';
+  if(eq!==''&&at!==''){const d=at-eq;$('k5-cmp').innerHTML=`<span class="${d>=0?'up':'down'}">${d>=0?'+':''}${num(d,2)}</span>`}else set('k5-cmp','—');
+  const v2=c.eff.k2,v6=c.eff.k6,P2=v=>isFinite(v)?num(v,2)+' %':'—';
+  const gR=gradeOf('k1',c.eff.k1),gN=gradeOf('k2',v2),gI=gradeOf('k3',c.eff.k3);
+  m.k5.r=ovG(m.k5.mr)||gR||'';m.k5.n=ovG(m.k5.mn)||gN||'';m.k5.i=ovG(m.k5.mi)||gI||'';
+  $('k5-r').placeholder=gR?'Auto: '+gR:'';$('k5-n').placeholder=gN?'Auto: '+gN:'';$('k5-i').placeholder=gI?'Auto: '+gI:'';
+  const gP=gradeOf('k4',c.eff.k4);$('k5-p').placeholder=gP?'Sugestão: '+gP:'';
   const nums=[m.k5.r,m.k5.n,m.k5.i,m.k5.p,m.k5.eq];
   let v5=nums.every(x=>x!==''&&x!=null&&isFinite(x))?((+m.k5.r)*0.2+(+m.k5.n)*0.3+(+m.k5.i)*0.2+(+m.k5.p)*0.3)*0.85+(+m.k5.eq)*0.15:NaN;
   if(isFinite(v5))v5=Math.round(v5*100+1e-6)/100;
@@ -944,32 +944,32 @@ function renderCalcs(){
   m.k5.at=isFinite(v5)?v5:'';$('k5-at').value=isFinite(v5)?v5.toFixed(2):'';
   verdict('k2-v','k2',v2);set('k2-big',P2(v2));
   verdict('k6-v','k6',v6);if(c.isMan.k6)set('k6-big',P2(v6));else $('k6-big').innerHTML=$('k6-t-r').innerHTML;
-  verdict('k1-v','k1',c.eff.k1);set('k1-big',P2(c.eff.k1));verdict('k4-v','k4',c.eff.k4);verdict('k3-v','k3',c.eff.k3);verdict('k5-v','k5',v5);{const st=stateOf('k5',v5);$('totQuip').className='quip-head s-'+st;$('totQuip').innerHTML=face(st)+`<em>\u201c${quip('k5',gradeOf('k5',v5))}\u201d</em><small>${esc(NM('k5'))} ${isFinite(v5)?num(v5,2):'\u2014'}</small>`}set('k5-big',num(v5,2));
+  verdict('k1-v','k1',c.eff.k1);set('k1-big',P2(c.eff.k1));verdict('k4-v','k4',c.eff.k4);verdict('k3-v','k3',c.eff.k3);verdict('k5-v','k5',v5);{const st=stateOf('k5',v5);$('totQuip').className='quip-head s-'+st;$('totQuip').innerHTML=face(st)+`<em>“${quip('k5',gradeOf('k5',v5))}”</em><small>${esc(NM('k5'))} ${isFinite(v5)?num(v5,2):'—'}</small>`}set('k5-big',num(v5,2));
   [['k2-h-r',c.nh.r*100,'k2'],['k2-o-r',c.no.r*100,'k2'],['k2-t-r',v2,'k2'],['k6-o-r',c.k6.o*100,'k6'],['k6-h-r',c.k6.h*100,'k6'],['k6-t-r',v6,'k6']].forEach(([id,v,k])=>{const e=$(id);e.classList.remove('s-g1','s-g2','s-g3','s-g4','s-g5','s-none');e.classList.add('s-'+stateOf(k,v))});
   const P=m.k2.h.p+m.k2.o.p,N=m.k2.h.n+m.k2.o.n,D=m.k2.h.d+m.k2.o.d;
   distBar('k2-bar','k2-leg',[{l:'Promotores',v:P,c:'p',col:'--ok'},{l:'Neutros',v:N,c:'n',col:'--warn'},{l:'Detratores',v:D,c:'d',col:'--bad'}]);
   const iv=m.k3,sum=(a,b)=>iv.slice(a,b+1).reduce((x,y)=>x+y,0);
-  distBar('k3-bar','k3-leg',[{l:'9\u201310',v:sum(9,10),c:'p',col:'--ok'},{l:'7\u20138',v:sum(7,8),c:'n',col:'--warn'},{l:'0\u20136',v:sum(0,6),c:'d',col:'--bad'}]);
+  distBar('k3-bar','k3-leg',[{l:'9–10',v:sum(9,10),c:'p',col:'--ok'},{l:'7–8',v:sum(7,8),c:'n',col:'--warn'},{l:'0–6',v:sum(0,6),c:'d',col:'--bad'}]);
   document.querySelectorAll('[data-k3]').forEach(i=>i.classList.toggle('has',+i.value>0));
   const kv={k2:v2,k6:v6,k4:c.eff.k4,k3:c.eff.k3,k5:v5};
   document.querySelectorAll('#tab-calc .calc').forEach(el=>{el.classList.toggle('is-man',!!c.isMan[el.dataset.calc]);el.classList.toggle('is-fix',!!mgrOf(el.dataset.calc))});
-  const MAN='\u270e valor manual';kv.k1=c.eff.k1;
-  const KD={k1:[NM('k1'),P2(c.eff.k1),isFinite(c.eff.k1)?'taxa do m\u00eas':'sem valor','20%'],
+  const MAN='✎ valor manual';kv.k1=c.eff.k1;
+  const KD={k1:[NM('k1'),P2(c.eff.k1),isFinite(c.eff.k1)?'taxa do mês':'sem valor','20%'],
     k2:[NM('k2'),P2(v2),c.isMan.k2?MAN:c.nt.t+' respostas','30%'],
     k3:[NM('k3'),num(c.eff.k3,2),c.isMan.k3?MAN:c.n3+' respostas','20%'],
-    k4:[NM('k4'),num(c.eff.k4,2),c.isMan.k4?MAN:m.horas?(m.trat||0)+' tratadas \u00b7 '+m.horas+' h':'sem horas','30%'],
+    k4:[NM('k4'),num(c.eff.k4,2),c.isMan.k4?MAN:m.horas?(m.trat||0)+' tratadas · '+m.horas+' h':'sem horas','30%'],
     k5:[NM('k5'),num(v5,2),c.isMan.k5?MAN:m.k5.eq!==''?'Equipa '+num(+m.k5.eq,2):'sem valor da equipa',''],
     k6:[NM('k6'),P2(v6),c.isMan.k6?MAN:c.k6.q+' / '+c.k6.f+' fechadas','']};
-  const tile=key=>{const [l,v,sub0,w]=KD[key],val=kv[key],st=stateOf(key,val),n=gradeOf(key,val);let sub=sub0;if(mgrOf(key))sub+=' \u00b7 \u270e grau fixo';
-    return `<button class="kpi s-${st}${key==='k5'?' kpi-total':''}${key==='k6'?' kpi-big':''}" data-key="${key}"><div class="kh"><span>${esc(l)}${w?` <i class="w">${w}</i>`:''}</span>${face(st)}</div><b>${v}</b>${steps(st,n)}<small><span class="st">${LBL[st]}</span></small><small>${goalTxt(key,val)}</small><small>${sub}</small><span class="tap">Atualizar \u203a</span></button>`};
+  const tile=key=>{const [l,v,sub0,w]=KD[key],val=kv[key],st=stateOf(key,val),n=gradeOf(key,val);let sub=sub0;if(mgrOf(key))sub+=' · ✎ grau fixo';
+    return `<button class="kpi s-${st}${key==='k5'?' kpi-total':''}${key==='k6'?' kpi-big':''}" data-key="${key}"><div class="kh"><span>${esc(l)}${w?` <i class="w">${w}</i>`:''}</span>${face(st)}</div><b>${v}</b>${steps(st,n)}<small><span class="st">${LBL[st]}</span></small><small>${goalTxt(key,val)}</small><small>${sub}</small><span class="tap">Atualizar ›</span></button>`};
   $('kpis').innerHTML=['k1','k2','k3','k4','k5'].map(tile).join('');
   $('kpiK6').innerHTML=tile('k6');
   document.querySelectorAll('.kpi[data-key]').forEach(b=>b.onclick=()=>openCalc(b.dataset.key));
 }
 
 /* Avarias */
-const AVF=[['solic','Solicita\u00e7\u00e3o'],['serv','Servi\u00e7o'],['olt','OLT'],['pon','PON'],['cp','C\u00f3digo postal'],['ticket','Ticket'],['res','Resolu\u00e7\u00e3o final']];
-const cpClean=v=>String(v||'').replace(/[-\s\u2013\u2014]/g,'');
+const AVF=[['solic','Solicitação'],['serv','Serviço'],['olt','OLT'],['pon','PON'],['cp','Código postal'],['ticket','Ticket'],['res','Resolução final']];
+const cpClean=v=>String(v||'').replace(/[-\s–—]/g,'');
 $('avCp').addEventListener('input',e=>{const c=cpClean(e.target.value);if(c!==e.target.value)e.target.value=c});
 const AVIN={solic:'avSolic',serv:'avServ',olt:'avOlt',pon:'avPon',cp:'avCp',ticket:'avTicket',res:'avRes'};
 let editId=null;const selected=new Set();
@@ -978,9 +978,9 @@ $('avForm').onsubmit=e=>{e.preventDefault();
   const rec={date:$('avDate').value};AVF.forEach(([k])=>rec[k]=$(AVIN[k]).value.trim());rec.cp=cpClean(rec.cp);
   if(!AVF.some(([k])=>rec[k])){toast('Preenche pelo menos um campo');return}
   if(editId){Object.assign(S.avarias.find(a=>a.id===editId),rec);toast('Registo atualizado')}
-  else{S.avarias.push({id:uid(),...rec});toast('Adicionado \u00e0 tabela')}
+  else{S.avarias.push({id:uid(),...rec});toast('Adicionado à tabela')}
   endEdit();save();renderAv(rec.date);$('avSolic').focus()};
-function endEdit(){editId=null;AVF.forEach(([k])=>$(AVIN[k]).value='');$('avSubmit').textContent='Adicionar \u00e0 tabela';$('avCancel').hidden=true;$('avEditMsg').textContent=''}
+function endEdit(){editId=null;AVF.forEach(([k])=>$(AVIN[k]).value='');$('avSubmit').textContent='Adicionar à tabela';$('avCancel').hidden=true;$('avEditMsg').textContent=''}
 $('avCancel').onclick=()=>{endEdit();renderAv()};
 $('avFilter').onchange=()=>{selected.clear();renderAv()};
 function visibleAv(){const f=$('avFilter').value;return S.avarias.filter(a=>f==='all'||a.date===f).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0)}
@@ -990,26 +990,26 @@ function renderAv(force){
   $('avFilter').innerHTML='<option value="all">Todos os dias</option>'+dates.map(d=>`<option value="${d}">${new Date(d+'T12:00').toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</option>`).join('');
   $('avFilter').value=dates.includes(cur)||cur==='all'?cur:'all';
   const list=visibleAv();
-  $('avCount').textContent=list.length+' registo'+(list.length===1?'':'s')+(selected.size?' \u00b7 '+selected.size+' selecionado'+(selected.size>1?'s':''):'');
+  $('avCount').textContent=list.length+' registo'+(list.length===1?'':'s')+(selected.size?' · '+selected.size+' selecionado'+(selected.size>1?'s':''):'');
   $('avCopySel').disabled=!selected.size;
   $('avAll').checked=list.length>0&&list.every(a=>selected.has(a.id));
   $('avBody').innerHTML=list.length?list.map(a=>`<tr class="${selected.has(a.id)?'sel':''} ${editId===a.id?'editing':''}">
     <td><input type="checkbox" data-sel="${a.id}" ${selected.has(a.id)?'checked':''} aria-label="Selecionar"></td>
     <td class="m">${ptDate(a.date)}</td>${AVF.map(([k])=>`<td class="${k==='res'?'r':'m'}">${esc(a[k])}</td>`).join('')}
-    <td class="a"><button class="ghost" data-edit="${a.id}">Editar</button><button class="icon" data-delav="${a.id}" aria-label="Apagar">\u00d7</button></td></tr>`).join('')
-    :'<tr><td colspan="10" class="empty">Sem registos. Preenche o formul\u00e1rio acima e clica em Adicionar \u00e0 tabela.</td></tr>';
+    <td class="a"><button class="ghost" data-edit="${a.id}">Editar</button><button class="icon" data-delav="${a.id}" aria-label="Apagar">×</button></td></tr>`).join('')
+    :'<tr><td colspan="10" class="empty">Sem registos. Preenche o formulário acima e clica em Adicionar à tabela.</td></tr>';
 }
 let pendingAvDel=null;
 $('avBody').onclick=e=>{
   const ed=e.target.dataset.edit,del=e.target.dataset.delav;
   if(ed){const a=S.avarias.find(x=>x.id===ed);editId=ed;$('avDate').value=a.date;AVF.forEach(([k])=>$(AVIN[k]).value=a[k]||'');
-    $('avSubmit').textContent='Guardar altera\u00e7\u00f5es';$('avCancel').hidden=false;$('avEditMsg').textContent='A editar um registo';renderAv();window.scrollTo(0,0);$('avSolic').focus()}
+    $('avSubmit').textContent='Guardar alterações';$('avCancel').hidden=false;$('avEditMsg').textContent='A editar um registo';renderAv();window.scrollTo(0,0);$('avSolic').focus()}
   if(del){S.avarias=S.avarias.filter(x=>x.id!==del);selected.delete(del);if(editId===del)endEdit();save();renderAv()}
 };
 $('avBody').onchange=e=>{const id=e.target.dataset.sel;if(!id)return;e.target.checked?selected.add(id):selected.delete(id);renderAv()};
 $('avAll').onchange=e=>{visibleAv().forEach(a=>e.target.checked?selected.add(a.id):selected.delete(a.id));renderAv()};
 function copyRows(rows){
-  if(!rows.length){toast('N\u00e3o h\u00e1 registos para copiar');return}
+  if(!rows.length){toast('Não há registos para copiar');return}
   const withDate=$('avWithDate').checked,head=$('avHeader').checked;
   const cols=(withDate?[['date','Data']]:[]).concat(AVF);
   const val=(a,k)=>k==='date'?ptDate(a.date):(a[k]||'');
@@ -1023,23 +1023,23 @@ function copyRows(rows){
       navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([tsv],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})]).then(done,()=>navigator.clipboard.writeText(tsv).then(done,fallback));
     }else navigator.clipboard.writeText(tsv).then(done,fallback);
   }catch(e){fallback()}
-  function fallback(){const t=document.createElement('textarea');t.value=tsv;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(x){toast('N\u00e3o foi poss\u00edvel copiar')}t.remove()}
+  function fallback(){const t=document.createElement('textarea');t.value=tsv;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(x){toast('Não foi possível copiar')}t.remove()}
 }
 $('avCopy').onclick=()=>copyRows(visibleAv());
 $('avCopySel').onclick=()=>copyRows(visibleAv().filter(a=>selected.has(a.id)));
 
-/* C\u00f3pia de seguran\u00e7a */
+/* Cópia de segurança */
 function restore(d,src){if(!d||!d.tasks||!d.months)throw 0;migrate(d);d.org={name:'',groups:[]};const keep=S.avarias||[];S={...seed(),...d};S.avarias=keep;save();renderAll();renderCfg();$('importMsg').textContent='Dados restaurados'+(src?' de '+src:'')+'.'}
 const backupTxt=()=>JSON.stringify({app:'gestao',saved:new Date().toISOString(),...S,avarias:[],meterEnd:null});
 $('saveFile').onclick=()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backupTxt()],{type:'text/plain;charset=utf-8'}));
   a.download='GestaoBackup.txt';document.body.appendChild(a);a.click();
-  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);markBackup();toast('C\u00f3pia guardada nas Transfer\u00eancias')};
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);markBackup();toast('Cópia guardada nas Transferências')};
 $('openFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
-  rd.onload=()=>{try{restore(JSON.parse(String(rd.result).trim()),f.name);toast('Dados restaurados')}catch(x){$('importMsg').textContent='Este ficheiro n\u00e3o tem uma c\u00f3pia v\u00e1lida desta p\u00e1gina.'}e.target.value=''};rd.readAsText(f)};
+  rd.onload=()=>{try{restore(JSON.parse(String(rd.result).trim()),f.name);toast('Dados restaurados')}catch(x){$('importMsg').textContent='Este ficheiro não tem uma cópia válida desta página.'}e.target.value=''};rd.readAsText(f)};
 $('exportBtn').onclick=()=>{const txt=backupTxt();$('backupText').value=txt;
-  navigator.clipboard.writeText(txt).then(()=>{markBackup();toast('C\u00f3pia copiada. Cola no Bloco de Notas e guarda como .txt')},()=>{$('backupText').select();toast('Seleciona o texto e copia com Ctrl+C')})};
-$('importBtn').onclick=()=>{try{restore(JSON.parse($('backupText').value.trim()));toast('Dados restaurados')}catch(e){$('importMsg').textContent='O texto n\u00e3o \u00e9 uma c\u00f3pia v\u00e1lida desta p\u00e1gina. Cola o texto completo.'}};
+  navigator.clipboard.writeText(txt).then(()=>{markBackup();toast('Cópia copiada. Cola no Bloco de Notas e guarda como .txt')},()=>{$('backupText').select();toast('Seleciona o texto e copia com Ctrl+C')})};
+$('importBtn').onclick=()=>{try{restore(JSON.parse($('backupText').value.trim()));toast('Dados restaurados')}catch(e){$('importMsg').textContent='O texto não é uma cópia válida desta página. Cola o texto completo.'}};
 let wipeArmed=false;
 $('wipeAll').onclick=()=>{
   if(!wipeArmed){wipeArmed=true;$('wipeAll').textContent='Confirmar: apagar tudo';$('wipeAll').classList.add('armed');$('wipeCancel').hidden=false;return}
@@ -1048,22 +1048,22 @@ $('wipeAll').onclick=()=>{
   renderAll();renderCfg();$('importMsg').textContent='Todos os dados foram apagados.';toast('Tudo apagado')};
 $('wipeCancel').onclick=()=>{wipeArmed=false;$('wipeAll').textContent='Apagar tudo';$('wipeAll').classList.remove('armed');$('wipeCancel').hidden=true};
 
-/* Hist\u00f3rico */
+/* Histórico */
 const HKK=['k5','k1','k2','k3','k4','k6'];
 function HKf(){return HKK.map(k=>[k,NM(k)])}
 let histKey='k5';
 function monthVals(m,ym){const prev=GO,pg=GM;GO=m.mgr||{};GM=ym?goalsFor(ym):GM;const c=calcFor(m),o={k1:c.eff.k1,k2:c.eff.k2,k6:c.eff.k6,k4:c.eff.k4,k3:c.eff.k3,k5:v5Of(m,c)};o.g={};o.fx={};HKf().forEach(([k])=>{o.g[k]=gradeOf(k,o[k]);o.fx[k]=!!mgrOf(k)});GO=prev;GM=pg;return o}
-const fmtK=(k,v)=>!isFinite(v)?'\u2014':(k==='k2'||k==='k6'||k==='k1')?num(v,2)+' %':num(v,2);
+const fmtK=(k,v)=>!isFinite(v)?'—':(k==='k2'||k==='k6'||k==='k1')?num(v,2)+' %':num(v,2);
 const mLabel=(ym,short)=>{const [y,mm]=ym.split('-').map(Number);return new Date(y,mm-1,1).toLocaleDateString('pt-PT',short?{month:'short',year:'2-digit'}:{month:'long',year:'numeric'})};
 function renderHist(){
-  $('histHead').innerHTML='<th>M\u00eas</th>'+HKf().map(([k,l])=>`<th>${l}</th>`).join('');
+  $('histHead').innerHTML='<th>Mês</th>'+HKf().map(([k,l])=>`<th>${l}</th>`).join('');
   $('histSeg').innerHTML=HKf().map(([k,l])=>`<button data-hk="${k}" class="${k===histKey?'on':''}">${l}</button>`).join('');
   const rows=Object.keys(S.months).sort().map(ym=>({ym,v:monthVals(S.months[ym],ym)})).filter(r=>HKf().some(([k])=>isFinite(r.v[k])||r.v.g[k]));
-  $('histBody').innerHTML=rows.length?rows.slice().reverse().map(r=>`<tr data-ym="${r.ym}"><td style="text-transform:capitalize;font-weight:700">${mLabel(r.ym)}</td>${HKf().map(([k])=>{const n=r.v.g[k],st=n?'g'+n:'none';return `<td><span class="gchip s-${st}">${fmtK(k,r.v[k])}${n?` <small>G${n}${r.v.fx[k]?' \u270e':''}</small>`:''}</span></td>`}).join('')}</tr>`).join('')
-    :'<tr><td colspan="7" class="empty">Ainda n\u00e3o h\u00e1 meses com dados. Preenche os indicadores no dashboard.</td></tr>';
+  $('histBody').innerHTML=rows.length?rows.slice().reverse().map(r=>`<tr data-ym="${r.ym}"><td style="text-transform:capitalize;font-weight:700">${mLabel(r.ym)}</td>${HKf().map(([k])=>{const n=r.v.g[k],st=n?'g'+n:'none';return `<td><span class="gchip s-${st}">${fmtK(k,r.v[k])}${n?` <small>G${n}${r.v.fx[k]?' ✎':''}</small>`:''}</span></td>`}).join('')}</tr>`).join('')
+    :'<tr><td colspan="7" class="empty">Ainda não há meses com dados. Preenche os indicadores no dashboard.</td></tr>';
   const pts=rows.map(r=>({ym:r.ym,v:r.v[histKey],g:r.v.g[histKey]})).filter(p=>isFinite(p.v));
   const el=$('histChart');
-  if(!pts.length){el.innerHTML='<div class="empty" style="padding:60px 0;text-align:center">Sem dados de '+HKf().find(x=>x[0]===histKey)[1]+' em nenhum m\u00eas.</div>';return}
+  if(!pts.length){el.innerHTML='<div class="empty" style="padding:60px 0;text-align:center">Sem dados de '+HKf().find(x=>x[0]===histKey)[1]+' em nenhum mês.</div>';return}
   const G0=goalsFor(curYM)[histKey]||S.goals[histKey],g=G0.dir<0?G0.t.slice().reverse():G0.t,W=1000,H=340,L=64,R=24,T=20,B=40;
   let lo=Math.min(...pts.map(p=>p.v),g[0]),hi=Math.max(...pts.map(p=>p.v),g[3]);const pad=(hi-lo)*0.15||1;lo-=pad;hi+=pad;
   if(histKey==='k1')lo=Math.max(lo,0);
@@ -1074,21 +1074,71 @@ function renderHist(){
   const ticks=g.map(t=>`<text class="ax" x="${L-8}" y="${y(t)+4}" text-anchor="end">${fmtK(histKey,t).replace(' %','%')}</text><line class="gl" x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}"/>`).join('');
   const line=pts.length>1?`<polyline class="ln" points="${pts.map((p,i)=>x(i)+','+y(p.v)).join(' ')}"/>`:'';
   const dots=pts.map((p,i)=>{const st=p.g?'g'+p.g:'none';return `<circle class="dot s-${st}" cx="${x(i)}" cy="${y(p.v)}" r="7"/><text class="vl" x="${x(i)}" y="${y(p.v)-14}" text-anchor="middle">${fmtK(histKey,p.v)}</text><text class="ax" x="${x(i)}" y="${H-12}" text-anchor="middle">${mLabel(p.ym,true)}</text>`}).join('');
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolu\u00e7\u00e3o mensal">${bands}${ticks}${line}${dots}</svg>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolução mensal">${bands}${ticks}${line}${dots}</svg>`;
 }
 $('histSeg').onclick=e=>{const k=e.target.dataset.hk;if(k){histKey=k;renderHist()}};
 $('histBody').onclick=e=>{const tr=e.target.closest('tr[data-ym]');if(!tr)return;curYM=tr.dataset.ym;renderMonth();showTab('dash')};
 
-/* Lembrete de c\u00f3pia */
+/* Jogo de corrida no fundo do dashboard */
+(function(){
+const cv=$('game'),cx=cv.getContext('2d'),H=180,GY=152,PX=70;
+/* Imagens: se o ficheiro existir é usado, se não aparece uma forma simples */
+const SPR={fundo:'game/fundo.png',chao:'game/chao.png',run1:'game/tecnico-corre-1.png',run2:'game/tecnico-corre-2.png',jump:'game/tecnico-salta.png',duck1:'game/tecnico-baixa-1.png',duck2:'game/tecnico-baixa-2.png',hit:'game/tecnico-bate.png',cone:'game/cone.png',caixa:'game/caixa.png',cao1:'game/cao-1.png',cao2:'game/cao-2.png',pombo1:'game/pombo-1.png',pombo2:'game/pombo-2.png'};
+const IMG={},C={};
+const TYPES={cone:{w:40,h:40,col:'--g2'},caixa:{w:46,h:52,col:'--muted'},cao:{w:66,h:36,col:'--bad',v:2.2,a:1},pombo:{w:50,h:28,col:'--warn',fly:40,a:1,dh:88,dt:31}};
+let W=600,run=false,over=false,overAt=0,raf=0,last=0,t=0,sp,score,obs,gap,bgX,gX,P;
+const pad=n=>String(n|0).padStart(5,'0');
+function cols(){const cs=getComputedStyle(document.documentElement);['--bg','--surface','--sunk','--line','--fg','--muted','--accent','--bad','--warn','--g2'].forEach(n=>C[n]=cs.getPropertyValue(n).trim())}
+function reset(){sp=6;score=0;obs=[];gap=500;bgX=0;gX=0;t=0;P={y:0,vy:0,duck:false}}
+function size(){const d=devicePixelRatio||1;W=cv.clientWidth||600;cv.width=Math.round(W*d);cv.height=H*d;cx.setTransform(d,0,0,d,0,0);if(!run)draw()}
+Object.entries(SPR).forEach(([k,u])=>{const i=new Image();i.onload=()=>{IMG[k]=i;if(!run)draw()};i.src=u});
+const ALT={run2:'run1',jump:'run1',hit:'run1',duck1:'run1',duck2:'duck1',cao2:'cao1',pombo2:'pombo1'};
+function spr(k,x,y,w,h,col){let i=IMG[k],a=k;while(!i&&ALT[a]){a=ALT[a];i=IMG[a]}if(i){const s=h/i.height,dw=i.width*s;cx.drawImage(i,x+(w-dw)/2,y,dw,h)}else{cx.fillStyle=col;cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,6):cx.rect(x,y,w,h);cx.fill()}}
+function pbox(){const d=P.duck&&P.y===0,w=d?58:44,h=d?34:60;return{x:PX,y:GY-P.y-h,w,h,d}}
+function tile(i,off,y,h){const s=h/i.height,iw=i.width*s;for(let x=-(off%iw);x<W;x+=iw)cx.drawImage(i,x,y,iw,h)}
+function msg(txt){cx.font='700 15px Manrope,sans-serif';cx.textAlign='center';const tw=cx.measureText(txt).width+32;cx.fillStyle='rgba(4,10,24,.72)';cx.beginPath();cx.roundRect?cx.roundRect(W/2-tw/2,50,tw,34,17):cx.rect(W/2-tw/2,50,tw,34);cx.fill();cx.fillStyle='#fff';cx.fillText(txt,W/2,72)}
+function draw(){
+  if(!C['--bg'])cols();cx.clearRect(0,0,W,H);
+  if(IMG.fundo){tile(IMG.fundo,bgX,0,GY);cx.fillStyle='rgba(6,14,32,.3)';cx.fillRect(0,0,W,GY)}else{const g=cx.createLinearGradient(0,0,0,GY);g.addColorStop(0,C['--bg']);g.addColorStop(1,C['--sunk']);cx.fillStyle=g;cx.fillRect(0,0,W,GY);cx.fillStyle=C['--line'];for(let x=-(bgX%180);x<W;x+=180){cx.fillRect(x+80,GY-110,4,110);cx.fillRect(x+66,GY-104,32,3)}}
+  if(IMG.chao)tile(IMG.chao,gX,GY,H-GY);else{cx.fillStyle=C['--surface'];cx.fillRect(0,GY,W,H-GY);cx.fillStyle=C['--line'];cx.fillRect(0,GY,W,2);for(let x=-(gX%40);x<W;x+=40)cx.fillRect(x,GY+12,14,2)}
+  const fr=1+((t/8|0)%2);
+  obs.forEach(o=>{const T=TYPES[o.k],dh=IMG[o.k+'1']&&T.dh||o.h;spr(T.a?o.k+fr:o.k,o.x,dh!==o.h&&T.dt!=null?o.y-T.dt:o.y+o.h-dh,o.w,dh,C[T.col])});
+  const b=pbox(),f=1+((t/6|0)%2);spr(over?'hit':P.y>0?'jump':b.d?'duck'+f:run?'run'+f:'run1',b.x,b.y,b.w,b.h,C['--accent']);
+  cx.font='600 14px "JetBrains Mono",monospace';cx.textAlign='right';cx.fillStyle=IMG.fundo?'#fff':C['--muted'];cx.fillText('HI '+pad(S.gameHi||0)+'   '+pad(score),W-16,26);
+  if(!run)msg(over?'Fim! Clica ou carrega em Espaço para recomeçar':'Clica para jogar · Espaço ou ↑ salta · ↓ baixa');
+}
+const hit=(a,b)=>a.x+6<b.x+b.w-6&&a.x+a.w-6>b.x+6&&a.y+6<b.y+b.h-6&&a.y+a.h-6>b.y+6;
+function loop(now){raf=requestAnimationFrame(loop);
+  if($('tab-dash').hidden||!$('tab-calc').hidden||document.hidden){last=now;return}
+  const dt=Math.min(2.5,(now-last)/16.667||1);last=now;t+=dt;
+  sp=Math.min(14,6+score/150);score+=dt*sp/24;bgX+=sp*dt*0.25;gX+=sp*dt;
+  P.y+=P.vy*dt;P.vy-=0.9*dt*(P.duck&&P.y>0?2.4:1);if(P.y<=0){P.y=0;P.vy=0}
+  gap-=sp*dt;if(gap<=0){const ks=score>250?['cone','caixa','cao','pombo']:score>100?['cone','caixa','cao']:['cone','caixa'],k=ks[Math.random()*ks.length|0],T=TYPES[k];
+    obs.push({k,x:W+10,w:T.w,h:T.h,y:GY-(T.fly||0)-T.h});gap=(240+sp*28)*(0.7+Math.random()*0.8)}
+  obs.forEach(o=>o.x-=(sp+(TYPES[o.k].v||0))*dt);obs=obs.filter(o=>o.x+o.w>-20);
+  const b=pbox();if(obs.some(o=>hit(b,o))){run=false;over=true;overAt=Date.now();cancelAnimationFrame(raf);if(score>(S.gameHi||0)){S.gameHi=score|0;save()}}
+  draw();
+}
+function start(){if(Date.now()-overAt<400)return;cols();reset();run=true;over=false;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+function jump(){if(!run){start();return}if(P.y===0)P.vy=12.5}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.focus();jump()});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||$('tab-dash').hidden||!$('tab-calc').hidden)return;if(!run&&document.activeElement!==cv)return;
+  if(e.code==='Space'||e.key==='ArrowUp'){e.preventDefault();if(run||!e.repeat)jump()}
+  else if(e.key==='ArrowDown'){e.preventDefault();if(run)P.duck=true}});
+document.addEventListener('keyup',e=>{if(e.key==='ArrowDown')P.duck=false});
+reset();size();if(window.ResizeObserver)new ResizeObserver(size).observe(cv);else addEventListener('resize',size);
+})();
+
+/* Lembrete de cópia */
 const DAY=86400000;
 function hasData(){return S.tasks.length||Object.values(S.months).some(m=>HKf().some(([k])=>isFinite(monthVals(m)[k])))}
 function markBackup(){S.lastBackup=Date.now();save();checkBackup()}
 function checkBackup(){
   const days=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/DAY):null;
-  const el=$('bkLast');if(el)el.textContent=S.lastBackup?'\u00daltima: '+new Date(S.lastBackup).toLocaleDateString('pt-PT',{day:'numeric',month:'long'})+(days?` (h\u00e1 ${days} dia${days>1?'s':''})`:' (hoje)'):'Sem c\u00f3pias ainda';
+  const el=$('bkLast');if(el)el.textContent=S.lastBackup?'Última: '+new Date(S.lastBackup).toLocaleDateString('pt-PT',{day:'numeric',month:'long'})+(days?` (há ${days} dia${days>1?'s':''})`:' (hoje)'):'Sem cópias ainda';
   const show=hasData()&&(days===null||days>=7)&&S.bkSnooze!==new Date().toDateString();
   $('bkBanner').hidden=!show;
-  if(show)$('bkMsg').textContent=days===null?'Ainda n\u00e3o fizeste nenhuma c\u00f3pia de seguran\u00e7a.':`A \u00faltima c\u00f3pia de seguran\u00e7a foi h\u00e1 ${days} dias.`;
+  if(show)$('bkMsg').textContent=days===null?'Ainda não fizeste nenhuma cópia de segurança.':`A última cópia de segurança foi há ${days} dias.`;
 }
 $('bkNow').onclick=()=>$('saveFile').click();
 $('bkLater').onclick=()=>{S.bkSnooze=new Date().toDateString();save();checkBackup()};
@@ -1097,5 +1147,5 @@ function renderAll(){applyNames();renderTasks();renderAv();renderMonth();renderH
 renderAll();
 try{const t=localStorage.getItem(KEY+'-tab');showTab(TITLES[t]?t:'dash')}catch(e){showTab('dash')}
 </script>
-</body>
-</html>
+
+</body></html>
