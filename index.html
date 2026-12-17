@@ -1110,11 +1110,11 @@ const R={g:0.9,jump:12.5,jump2:10.5,fast:2.4,drop:9};
    speed e o intervalo entre obstáculos dependem da distância (as moedas dão pontos mas não aceleram o jogo).
    gap: frames entre a chegada de dois obstáculos ao técnico [mín,máx] no início → no fim. w: peso de cada obstáculo e a partir de que distância entra. */
 const LV={
-  facil:{nome:'Fácil',dogV:0,catV:0,coin:50,speed:d=>5+6*(1-Math.exp(-d/1500)),gap:[[82,140],[56,100]],
+  facil:{nome:'Fácil',dogV:0,catV:0,coin:50,speed:d=>5+6*(1-Math.exp(-d/1500)),gap:[[64,110],[40,74]],
     w:{cone:[2,0],caixa:[2,0],rolo:[2,0],escada:[1,400],tampa:[1,600],pombo:[1.3,200],drone:[0.8,500]}},
-  normal:{nome:'Normal',dogV:2.2,catV:3.2,coin:50,speed:d=>6+8*(1-Math.exp(-d/1500)),gap:[[72,125],[42,84]],
+  normal:{nome:'Normal',dogV:2.2,catV:3.2,coin:50,speed:d=>6+8*(1-Math.exp(-d/1500)),gap:[[52,92],[32,62]],
     w:{cone:[2,0],caixa:[2,0],rolo:[2,0],escada:[1.5,300],tampa:[1.2,500],cao:[2,100],gato:[1.2,600],drone:[1.3,300],pombo:[2,200],pomboB:[1.5,400],par:[1,800]}},
-  dificil:{nome:'Difícil',dogV:3.4,catV:4.6,coin:100,speed:d=>7+10*(1-Math.exp(-d/1300)),gap:[[58,100],[34,70]],
+  dificil:{nome:'Difícil',dogV:3.4,catV:4.6,coin:100,speed:d=>7+10*(1-Math.exp(-d/1300)),gap:[[42,76],[26,52]],
     w:{cone:[1.5,0],caixa:[1.5,0],rolo:[1.5,0],escada:[1.5,0],tampa:[1.2,200],cao:[2.2,0],gato:[1.5,100],drone:[1.5,0],pombo:[2,0],pomboB:[2,150],pomboO:[2,300],par:[1.5,400]}}};
 const COINY=[GY-42,GY-110,GY-172];
 function rng(G){G.seed=(G.seed+0x6D2B79F5)|0;let x=G.seed;x=Math.imul(x^x>>>15,x|1);x^=x+Math.imul(x^x>>>7,x|61);return((x^x>>>14)>>>0)/4294967296}
@@ -1124,7 +1124,7 @@ const hit=(a,b,m)=>a.x+m<b.x+b.w-m&&a.x+a.w-m>b.x+m&&a.y+m<b.y+b.h-m&&a.y+a.h-m>
 /* Escolhe o próximo obstáculo: pesos da dificuldade e menos repetições (nunca 3 do mesmo grupo seguidos) */
 function pick(G,L){const ws=[];let tot=0;const [g1,g2]=G.lastG;
   for(const k in L.w){const [w,from]=L.w[k];if(G.dist<from)continue;const gr=TYPES[k].grp;let x=w*(gr===g1?(gr===g2?0.06:0.45):1);if(x>0){ws.push([k,x]);tot+=x}}
-  let r=rng(G)*tot;for(const [k,x] of ws){if((r-=x)<=0)return k}return ws[ws.length-1][0]}
+  let r=rng(G)*tot;for(const [k,x] of ws){if((r-=x)<=0)return k}return ws.length?ws[ws.length-1][0]:'cone'}
 function update(G,dt,inp,W){
   const L=LV[G.lv],P=G.P,vOf=k=>TYPES[k].dog?L.dogV:TYPES[k].cat?L.catV:0;
   G.t+=dt;const sp=G.sp=L.speed(G.dist);G.dist+=dt*sp/24;G.score+=dt*sp/24;G.bgX+=sp*dt*0.25;G.gX+=sp*dt;
@@ -1133,7 +1133,7 @@ function update(G,dt,inp,W){
   if(P.duck&&P.y>0&&P.vy>-R.drop)P.vy=-R.drop; /* ↓ no ar: começa logo a cair depressa */
   P.y+=P.vy*dt;P.vy-=R.g*dt*(P.duck&&P.y>0?R.fast:1);if(P.y<=0){P.y=0;P.vy=0;P.dj=false}
   /* Obstáculos: o próximo é escolhido antes e sai quando chegar ao técnico exatamente "nd" frames depois do anterior */
-  if(!G.nk){const p=1-Math.exp(-G.dist/1800),[[a0,b0],[a1,b1]]=L.gap,lo=a0+(a1-a0)*p,hi=b0+(b1-b0)*p;G.nk=pick(G,L);G.nd=lo+(hi-lo)*rng(G)}
+  if(!G.nk){const p=1-Math.exp(-G.dist/1300),[[a0,b0],[a1,b1]]=L.gap,lo=a0+(a1-a0)*p,hi=b0+(b1-b0)*p;G.nk=pick(G,L);G.nd=lo+(hi-lo)*rng(G)}
   const k=G.nk,eta=G.t+(W+10-PX)/(sp+vOf(k));
   if(G.lastEta<0||eta>=G.lastEta+G.nd){
     const add=(k,dx)=>{const T=TYPES[k],o={k,x:W+10+dx,w:T.w,h:T.h,y:GY-(T.fly||0)-T.h,ph:rng(G)*6.28};G.obs.push(o);return o};
