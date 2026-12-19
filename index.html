@@ -1107,7 +1107,7 @@ $('histBody').onclick=e=>{const tr=e.target.closest('tr[data-ym]');if(!tr)return
 
 /* Jogo de corrida no fundo do dashboard */
 (function(){
-const cv=$('game'),cx=cv.getContext('2d'),GY=212;
+const cv=$('game'),cx=cv.getContext('2d',{willReadFrequently:true}) /* canvas no CPU: o Chrome não o descarta como faz com a placa gráfica */,GY=212;
 /* Escala: personagens e obstáculos 1,3× maiores; o fundo da cidade mantém o tamanho (212 px) e o céu completa por cima.
    O mundo do jogo usa as medidas antigas (GY=212); o ecrã tem 290 px de altura e o chão começa em GS. */
 const Z=1.3,H=290,GS=H-28,BGH=212,OY=GS-GY*Z;
@@ -1240,9 +1240,10 @@ const ZONES=[['bairro',{M:'fundoM',T:'fundoT',P:'fundoP',N:'fundo'}],['ribeira']
 const TD={M:.18,T:.22,P:.2,N:.08},ZLEN=800;
 const timeK=()=>({fundoM:'M',fundoT:'T',fundoP:'P'})[bgNow()]||'N';
 let zCur=0,zPrev=-1,zFade=0,zG0=0;
-function zoneFor(d){const tk=timeK(),av=ZONES.map((z,i)=>i).filter(i=>IMG[ZONES[i].k[tk]]);return av.length?av[Math.floor(d/ZLEN)%av.length]:0}
+function zoneFor(d){const tk=timeK(),av=ZONES.map((z,i)=>i).filter(i=>IMG[ZONES[i].k[tk]]);return av.length?av[Math.floor(Math.max(0,d||0)/ZLEN)%av.length]:0}
 function drawBg(){const tk=timeK();
   if(run||over){const z=zoneFor(G.dist);if(z!==zCur){zPrev=zCur;zCur=z;zG0=G.gX}}else{zCur=0;zPrev=-1}
+  if(!ZONES[zCur])zCur=0;if(zPrev>=0&&!ZONES[zPrev])zPrev=-1;
   const img=i=>IMG[ZONES[i].k[tk]]||IMG.fundo,bi=img(zCur);if(!bi)return null;
   const layer=(im,al)=>{cx.globalAlpha=al;cx.fillStyle=skyOf(im);cx.fillRect(0,0,W,GS-BGH+2);tile(im,G.bgX,GS-BGH,BGH);cx.globalAlpha=1};
   /* Transição: a zona nova entra pela direita, como se chegasses lá a correr, com uma margem suave de 180 px */
@@ -1272,7 +1273,10 @@ function wxDraw(){if(WX.lv<=0)return;const L=WX.lv;
   else if(WX.type==='vento'){WX.p.forEach(q=>{cx.save();cx.globalAlpha=0.85*L;cx.translate(q.x,q.y);cx.rotate(q.r);cx.fillStyle=q.c;cx.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);cx.restore()})}
   else if(WX.type==='nevoeiro'){const g=cx.createLinearGradient(0,GS-160,0,GS+20);g.addColorStop(0,'rgba(220,228,238,0)');g.addColorStop(1,'rgba(220,228,238,'+0.45*L+')');cx.fillStyle=g;cx.fillRect(0,GS-160,W,180);
     WX.p.forEach(q=>{const r=cx.createRadialGradient(q.x+q.w/2,q.y+q.h/2,10,q.x+q.w/2,q.y+q.h/2,q.w/2);r.addColorStop(0,'rgba(230,236,244,'+0.28*L+')');r.addColorStop(1,'rgba(230,236,244,0)');cx.fillStyle=r;cx.fillRect(q.x,q.y-q.h,q.w,q.h*3)})}}
-function draw(){
+let gameErr=null;
+function draw(){try{drawIn()}catch(err){gameErr=err;console.error(err)}
+  if(gameErr){cx.save();cx.setTransform(devicePixelRatio||1,0,0,devicePixelRatio||1,0,0);cx.font='600 11px monospace';cx.fillStyle='#FF7272';cx.textAlign='left';cx.fillText('Erro: '+String(gameErr.message||gameErr).slice(0,90),10,H-8);cx.restore()}}
+function drawIn(){
   if(!C['--bg'])cols();cx.clearRect(0,0,W,H);const P=G.P;
   const bi=drawBg();if(!bi){const g=cx.createLinearGradient(0,0,0,GS);g.addColorStop(0,C['--bg']);g.addColorStop(1,C['--sunk']);cx.fillStyle=g;cx.fillRect(0,0,W,GS);cx.fillStyle=C['--line'];for(let x=-(G.bgX%180);x<W;x+=180){cx.fillRect(x+80,GS-110,4,110);cx.fillRect(x+66,GS-104,32,3)}}
   if(IMG.chao){tile(IMG.chao,G.gX*Z,GS,H-GS);}else{cx.fillStyle=C['--surface'];cx.fillRect(0,GS,W,H-GS);cx.fillStyle=C['--line'];cx.fillRect(0,GS,W,2);for(let x=-(G.gX*Z%40);x<W;x+=40)cx.fillRect(x,GS+12,14,2)}
@@ -1297,8 +1301,8 @@ function resume(){if(!run||!paused)return;paused=false;cdEnd=performance.now()+3
 function loop(now){raf=requestAnimationFrame(loop);
   if(blocked())pause();
   if(paused||cdEnd){if(cdEnd&&now>=cdEnd)cdEnd=0;else{last=now;draw();return}}
-  const dt=Math.min(2.5,(now-last)/16.667||1);last=now;
-  update(G,dt,{jump:jumpQ,duck:duckHeld},W/Z);wxUpdate(dt);jumpQ=false;if(G.recAt==null&&G.hi0>0&&G.score>G.hi0)G.recAt=G.t;
+  const dt=Math.max(0,Math.min(2.5,(now-last)/16.667||0));last=now; /* o 1.º frame pode vir com hora anterior: nunca negativo */
+  try{update(G,dt,{jump:jumpQ,duck:duckHeld},W/Z);wxUpdate(dt)}catch(err){gameErr=err;console.error(err)}jumpQ=false;if(G.recAt==null&&G.hi0>0&&G.score>G.hi0)G.recAt=G.t;
   if(G.dead){run=false;over=true;overAt=Date.now();cancelAnimationFrame(raf);if(G.score>HI()){S.gameHis[G.lv]=G.score|0;save()}lvlUI()}
   draw();
 }
