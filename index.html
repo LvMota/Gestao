@@ -380,7 +380,7 @@ tbody tr:hover td{background:var(--sunk)}
 .lvl-seg{position:absolute;top:9px;left:14px;display:flex;gap:2px;padding:2px;border-radius:8px;background:rgba(4,10,24,.65)}
 .lvl-seg button{padding:3px 10px;font-size:12px;border:none;border-radius:6px;background:transparent;color:#cfe0f5}
 .lvl-seg button.on{background:#5AAEFF;color:#06121F}
-.lvl-seg.lock{opacity:.35;pointer-events:none}
+.lvl-seg.lock{pointer-events:none}
 .share-box{width:min(820px,100%);padding:14px;display:flex;flex-direction:column;gap:12px}
 .share-box img{width:100%;border-radius:8px;display:block}
 .share-acts{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
@@ -1222,6 +1222,10 @@ function scaled(i,hd){let m=TC.get(i);if(!m){m={};TC.set(i,m)}if(m[hd])return m[
   const wd=Math.max(1,Math.round(i.width*hd/i.height));let src=i,sw=i.width,sh=i.height;
   while(sh/2>=hd){const c=document.createElement('canvas');c.width=Math.round(sw/2);c.height=Math.round(sh/2);const t=c.getContext('2d');t.imageSmoothingQuality='high';t.drawImage(src,0,0,c.width,c.height);src=c;sw=c.width;sh=c.height}
   const c=document.createElement('canvas');c.width=wd;c.height=hd;const t=c.getContext('2d');t.imageSmoothingQuality='high';t.drawImage(src,0,0,wd,hd);return m[hd]=c}
+/* Manhã/tarde: o céu acima da imagem continua as cores do topo da própria imagem (suavizadas), sem faixa lisa nem linha de corte */
+const BND=new Map();
+function band(i,off,h){let b=BND.get(i);if(!b){b=document.createElement('canvas');b.width=Math.max(2,Math.round(i.width/40));b.height=1;const t=b.getContext('2d');t.imageSmoothingQuality='high';t.drawImage(i,0,Math.round(i.height*.02),i.width,Math.round(i.height*.03),0,0,b.width,1);BND.set(i,b)}
+  const s=BGH/i.height,iw=i.width*s;cx.save();cx.imageSmoothingEnabled=true;for(let x=-(off%iw);x<W;x+=iw)cx.drawImage(b,0,0,b.width,1,x-.5,0,iw+1,h);cx.restore()}
 function tile(i,off,y,h){const d=devicePixelRatio||1,hd=Math.round(h*d),c=scaled(i,hd),iw=c.width,yd=Math.round(y*d),Wd=Math.round(W*d);
   const o=((Math.round(off*d)%iw)+iw)%iw;cx.save();cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=false;
   for(let x=-o;x<Wd;x+=iw)cx.drawImage(c,x,yd);cx.restore()}
@@ -1235,7 +1239,6 @@ function trophy(x,y){cx.save();cx.shadowBlur=0;cx.fillStyle=cx.strokeStyle='#F0B
   cx.fillRect(x+5,y+8,2,3);cx.fillRect(x+2.5,y+11,7,2);
   cx.beginPath();cx.arc(x+0.5,y+3,2.6,Math.PI/2,Math.PI*1.5);cx.stroke();cx.beginPath();cx.arc(x+11.5,y+3,2.6,-Math.PI/2,Math.PI/2);cx.stroke();cx.restore()}
 function hud(bi){const xr=W-198,xs=xr-104,since=run&&G.recAt!=null?G.t-G.recAt:-1,hi=run?G.hi0:HI(),sh=bi?4:0;
-  {const gr=cx.createLinearGradient(0,0,0,58);gr.addColorStop(0,'rgba(4,10,24,.82)');gr.addColorStop(.6,'rgba(4,10,24,.45)');gr.addColorStop(1,'rgba(4,10,24,0)');cx.save();cx.shadowBlur=0;cx.fillStyle=gr;cx.fillRect(0,0,W,58);cx.restore()} /* faixa escura em degradê por trás da barra */
 
   cx.textAlign='right';cx.shadowColor='rgba(0,0,0,.8)';cx.shadowBlur=sh;
   cx.font='700 10px Manrope,sans-serif';cx.fillStyle=bi?'rgba(255,255,255,.75)':C['--muted'];cx.fillText('PONTUAÇÃO',xs,17);cx.fillText('RECORDE',xr,17);
@@ -1257,7 +1260,7 @@ function drawBg(){const tk=timeK();
   if(run||over){const z=zoneFor(G.dist);if(z!==zCur){zPrev=zCur;zCur=z;zG0=G.gX}}else{zCur=0;zPrev=-1}
   if(!ZONES[zCur])zCur=0;if(zPrev>=0&&!ZONES[zPrev])zPrev=-1;
   const img=i=>IMG[ZONES[i].k[tk]]||IMG.fundo,bi=img(zCur);if(!bi)return null;
-  const layer=(im,al)=>{cx.globalAlpha=al;cx.fillStyle=skyOf(im);cx.fillRect(0,0,W,GS-BGH+2);tile(im,G.bgX,GS-BGH,BGH);cx.globalAlpha=1};
+  const layer=(im,al)=>{cx.globalAlpha=al;cx.fillStyle=skyOf(im);cx.fillRect(0,0,W,GS-BGH+2);if(tk==='M'||tk==='T')band(im,G.bgX,GS-BGH+2);tile(im,G.bgX,GS-BGH,BGH);cx.globalAlpha=1};
   /* Transição: a zona nova entra pela direita, como se chegasses lá a correr, com uma margem suave de 180 px */
   const FE=180,s=zPrev<0?-FE:W-(G.gX-zG0)*Z*0.6;if(s<=-FE)zPrev=-1;
   if(zPrev<0)layer(bi,1);else{layer(img(zPrev),1);cx.save();cx.beginPath();cx.rect(s+FE,0,W,GS);cx.clip();layer(bi,1);cx.restore();
@@ -1290,7 +1293,9 @@ function draw(){try{drawIn()}catch(err){gameErr=err;console.error(err)}
   if(gameErr){cx.save();cx.setTransform(devicePixelRatio||1,0,0,devicePixelRatio||1,0,0);cx.font='600 11px monospace';cx.fillStyle='#FF7272';cx.textAlign='left';cx.fillText('Erro: '+String(gameErr.message||gameErr).slice(0,90),10,H-8);cx.restore()}}
 function drawIn(){
   if(!C['--bg'])cols();cx.clearRect(0,0,W,H);const P=G.P;
-  const bi=drawBg();if(!bi){const g=cx.createLinearGradient(0,0,0,GS);g.addColorStop(0,C['--bg']);g.addColorStop(1,C['--sunk']);cx.fillStyle=g;cx.fillRect(0,0,W,GS);cx.fillStyle=C['--line'];for(let x=-(G.bgX%180);x<W;x+=180){cx.fillRect(x+80,GS-110,4,110);cx.fillRect(x+66,GS-104,32,3)}}
+  const bi=drawBg();{const tk=timeK(),dia=tk==='M'||tk==='T',m=(skyOf(bi||IMG.fundo)||'rgb(10,23,48)').match(/\d+/g).map(Number),dk=f=>`rgba(${m.map(v=>Math.round(v*f)).join(',')},`;
+  const gr=cx.createLinearGradient(0,0,0,dia?64:56);gr.addColorStop(0,dk(dia?.5:.42)+'1)');gr.addColorStop(.55,dk(dia?.78:.7)+(dia?'.5)':'.6)'));gr.addColorStop(1,dk(1)+'0)');cx.save();cx.shadowBlur=0;cx.fillStyle=gr;cx.fillRect(0,0,W,58);cx.restore()} /* faixa escura em degradê por trás da barra */
+if(!bi){const g=cx.createLinearGradient(0,0,0,GS);g.addColorStop(0,C['--bg']);g.addColorStop(1,C['--sunk']);cx.fillStyle=g;cx.fillRect(0,0,W,GS);cx.fillStyle=C['--line'];for(let x=-(G.bgX%180);x<W;x+=180){cx.fillRect(x+80,GS-110,4,110);cx.fillRect(x+66,GS-104,32,3)}}
   if(IMG.chao){tile(IMG.chao,G.gX*Z,GS,H-GS);}else{cx.fillStyle=C['--surface'];cx.fillRect(0,GS,W,H-GS);cx.fillStyle=C['--line'];cx.fillRect(0,GS,W,2);for(let x=-(G.gX*Z%40);x<W;x+=40)cx.fillRect(x,GS+12,14,2)}
   cx.save();cx.translate(0,OY);cx.scale(Z,Z);
   G.coins.forEach(coin);
