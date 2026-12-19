@@ -357,9 +357,16 @@ tbody tr:hover td{background:var(--sunk)}
 .nm-in{width:280px;font-weight:700}
 .game-wrap{position:relative;margin:0 -32px -48px;border-top:1px solid var(--line);background:var(--surface)}
 #game{display:block;width:100%;height:290px;outline:none;cursor:pointer;touch-action:manipulation}
-.share-btn{position:absolute;top:9px;right:52px;padding:4px 11px;font-size:12px;background:rgba(4,10,24,.65);color:#fff;border-color:rgba(90,174,255,.55)}
-.cfg-btn{position:absolute;top:9px;right:14px;width:30px;height:27px;padding:0;justify-content:center;font-size:15px;background:rgba(4,10,24,.65);color:#fff;border-color:rgba(90,174,255,.55)}
-.cfg-box{position:absolute;top:42px;right:14px;z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.share-btn{position:absolute;top:9px;right:90px;padding:4px 11px;font-size:12px;background:rgba(4,10,24,.65);color:#fff;border-color:rgba(90,174,255,.55)}
+.cfg-btn{position:absolute;top:9px;right:52px;width:30px;height:27px;padding:0;justify-content:center;font-size:15px;background:rgba(4,10,24,.65);color:#fff;border-color:rgba(90,174,255,.55)}
+.eye-btn{position:absolute;top:9px;right:14px;width:30px;height:27px;padding:0;justify-content:center;background:rgba(4,10,24,.65);color:#fff;border-color:rgba(90,174,255,.55)}
+.eye-btn svg,.show-btn svg{width:16px;height:16px}
+.show-btn{display:none;margin:8px auto;width:34px;height:30px;padding:0;justify-content:center;background:transparent;border-color:transparent;color:var(--muted);opacity:.6}
+.show-btn:hover{opacity:1}
+.game-wrap.collapsed{display:flex;justify-content:center;background:transparent;border-top:1px dashed var(--line)}
+.game-wrap.collapsed>*{display:none!important}
+.game-wrap.collapsed>.show-btn{display:inline-flex!important}
+.cfg-box{position:absolute;top:42px;right:52px;z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
 .cfg-box b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .cfg-opts{display:flex;gap:8px}
 .cfg-opts button{flex-direction:column;gap:6px;padding:8px 12px;font-size:13px;background:var(--sunk)}
@@ -428,7 +435,7 @@ tbody tr:hover td{background:var(--sunk)}
             <ul class="tasks" id="taskList"></ul>
           </div>
         </div>
-        <div class="game-wrap"><canvas id="game" tabindex="0" aria-label="Jogo: corre, salta e baixa-te para fugir aos obstáculos"></canvas><button class="share-btn" id="gShare" title="Partilhar o recorde">↗ Partilhar</button><button class="cfg-btn" id="gCfg" title="Personagem" aria-label="Escolher personagem">⚙</button><div class="cfg-box" id="gCfgBox" hidden><b>Personagem</b><div class="cfg-opts"><button data-ch="m"><img alt="">Técnico</button><button data-ch="f"><img alt="">Técnica</button></div><b>Cor do fato</b><div class="suits" id="gSuits"></div></div><div class="lvl-seg" id="gLvl" role="group" aria-label="Dificuldade"><button data-lv="facil">Fácil</button><button data-lv="normal">Normal</button><button data-lv="dificil">Difícil</button></div></div>
+        <div class="game-wrap"><canvas id="game" tabindex="0" aria-label="Jogo: corre, salta e baixa-te para fugir aos obstáculos"></canvas><button class="share-btn" id="gShare" title="Partilhar o recorde">↗ Partilhar</button><button class="cfg-btn" id="gCfg" title="Personagem" aria-label="Escolher personagem">⚙</button><button class="eye-btn" id="gEye" title="Esconder o jogo" aria-label="Esconder o jogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.9 8.4 2 12 2 12s4 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button><button class="show-btn" id="gShow" aria-label="Mostrar o jogo" title="Mostrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><div class="cfg-box" id="gCfgBox" hidden><b>Personagem</b><div class="cfg-opts"><button data-ch="m"><img alt="">Técnico</button><button data-ch="f"><img alt="">Técnica</button></div><b>Cor do fato</b><div class="suits" id="gSuits"></div></div><div class="lvl-seg" id="gLvl" role="group" aria-label="Dificuldade"><button data-lv="facil">Fácil</button><button data-lv="normal">Normal</button><button data-lv="dificil">Difícil</button></div></div>
       </section>
 
       <!-- CALCULADORAS (janela) -->
@@ -1177,7 +1184,8 @@ if(!S.gameRecV2){S.gameHis={};S.gameHi=0;S.gameRecV2=1;save()}
 const LVL=()=>LV[S.gameLvl]?S.gameLvl:'normal',HI=()=>S.gameHis[LVL()]||0;
 let W=600,G=newGame(1,LVL()),run=false,over=false,overAt=0,raf=0,last=0,jumpQ=false,duckHeld=false;
 const pad=n=>String(n|0).padStart(5,'0');
-const blocked=()=>$('tab-dash').hidden||!$('tab-calc').hidden||document.hidden;
+let gameVis=false; /* o jogo começa sempre escondido */
+const blocked=()=>!gameVis||$('tab-dash').hidden||!$('tab-calc').hidden||document.hidden;
 function cols(){const cs=getComputedStyle(document.documentElement);['--bg','--surface','--sunk','--line','--fg','--muted','--accent','--bad','--warn','--g2'].forEach(n=>C[n]=cs.getPropertyValue(n).trim())}
 function size(){const d=devicePixelRatio||1;W=cv.clientWidth||600;setPX(W/Z);cv.width=Math.round(W*d);cv.height=H*d;cx.setTransform(d,0,0,d,0,0);if(!run)draw()}
 Object.entries(SPR).forEach(([k,u])=>{const i=new Image();i.onload=()=>{IMG[k]=i;if(!run)draw()};i.src=u});
@@ -1215,7 +1223,7 @@ function trophy(x,y){cx.save();cx.shadowBlur=0;cx.fillStyle=cx.strokeStyle='#F0B
   cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+12,y);cx.lineTo(x+10.5,y+6);cx.quadraticCurveTo(x+6,y+10,x+1.5,y+6);cx.closePath();cx.fill();
   cx.fillRect(x+5,y+8,2,3);cx.fillRect(x+2.5,y+11,7,2);
   cx.beginPath();cx.arc(x+0.5,y+3,2.6,Math.PI/2,Math.PI*1.5);cx.stroke();cx.beginPath();cx.arc(x+11.5,y+3,2.6,-Math.PI/2,Math.PI/2);cx.stroke();cx.restore()}
-function hud(bi){const xr=W-160,xs=xr-104,since=run&&G.recAt!=null?G.t-G.recAt:-1,hi=run?G.hi0:HI(),sh=bi?4:0;
+function hud(bi){const xr=W-198,xs=xr-104,since=run&&G.recAt!=null?G.t-G.recAt:-1,hi=run?G.hi0:HI(),sh=bi?4:0;
   cx.textAlign='right';cx.shadowColor='rgba(0,0,0,.8)';cx.shadowBlur=sh;
   cx.font='700 10px Manrope,sans-serif';cx.fillStyle=bi?'rgba(255,255,255,.75)':C['--muted'];cx.fillText('PONTUAÇÃO',xs,17);cx.fillText('RECORDE',xr,17);
   cx.font='600 17px "JetBrains Mono",monospace';cx.fillStyle=bi?'#fff':C['--fg'];
@@ -1296,7 +1304,7 @@ function loop(now){raf=requestAnimationFrame(loop);
 function start(){if(Date.now()-overAt<400)return;paused=false;cdEnd=0;zCur=0;zPrev=-1;wxReset();cols();G=newGame(Date.now(),LVL());G.hi0=HI();G.recAt=null;jumpQ=false;run=true;over=false;lvlUI();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
 function jump(){if(!run){start();return}if(paused){if(!blocked())resume();return}if(cdEnd)return;jumpQ=true}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.focus();jump()});
-document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||$('tab-dash').hidden||!$('tab-calc').hidden)return;if(!run&&document.activeElement!==cv)return;
+document.addEventListener('keydown',e=>{if(!gameVis||e.target.matches('input,textarea,select')||$('tab-dash').hidden||!$('tab-calc').hidden)return;if(!run&&document.activeElement!==cv)return;
   if((e.key==='p'||e.key==='P')&&run&&!e.repeat){e.preventDefault();paused?resume():pause();return}
   if(e.code==='Space'||e.key==='ArrowUp'){e.preventDefault();if(!e.repeat)jump()}
   else if(e.key==='ArrowDown'){e.preventDefault();if(run)duckHeld=true}});
@@ -1339,6 +1347,14 @@ $('gCfgBox').onclick=e=>{e.stopPropagation();const sb=e.target.closest('[data-su
 document.addEventListener('click',()=>{$('gCfgBox').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('gCfgBox').hidden=true});
 $('gShare').onclick=e=>{e.currentTarget.blur();openShare()};
+/* Olho: mostrar/esconder o jogo. Esconde sozinho ao fim de 5 min sem mexer na página (menos se estiver em pausa) */
+const wrapEl=cv.parentElement;
+function setVis(v){gameVis=v;wrapEl.classList.toggle('collapsed',!v);$('gCfgBox').hidden=true;if(!v){if(run&&!paused)pause()}else{size();draw()}}
+$('gEye').onclick=e=>{e.currentTarget.blur();setVis(false)};
+$('gShow').onclick=e=>{e.currentTarget.blur();setVis(true);lastAct=Date.now()};
+let lastAct=Date.now();['mousemove','pointerdown','keydown','wheel','touchstart','scroll'].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},{passive:true}));
+setInterval(()=>{if(gameVis&&Date.now()-lastAct>5*60000&&!(run&&paused))setVis(false)},10000);
+setVis(false);
 size();if(window.ResizeObserver)new ResizeObserver(size).observe(cv);else addEventListener('resize',size);
 })();
 
