@@ -1240,8 +1240,8 @@ function drawBg(){const tk=timeK();
   const FE=180,s=zPrev<0?-FE:W-(G.gX-zG0)*Z*0.6;if(s<=-FE)zPrev=-1;
   if(zPrev<0)layer(bi,1);else{layer(img(zPrev),1);cx.save();cx.beginPath();cx.rect(s+FE,0,W,GS);cx.clip();layer(bi,1);cx.restore();
     for(let k=0;k<9;k++){cx.save();cx.beginPath();cx.rect(s+k*FE/9,0,FE/9+1,GS);cx.clip();layer(bi,(k+1)/10);cx.restore()}}
-  /* Lua: uma só, parada no céu (longe), em vez de repetir com o fundo */
-  if(tk==='N'){const mx=W*0.8,my=GS-BGH+22,r=cx.createRadialGradient(mx,my,4,mx,my,46);r.addColorStop(0,'rgba(255,248,220,.35)');r.addColorStop(1,'rgba(255,248,220,0)');cx.fillStyle=r;cx.fillRect(mx-46,my-46,92,92);
+  /* Lua: anda com o fundo (como se fizesse parte da imagem), uma só de cada vez: repete a cada 2100 px */
+  if(tk==='N'){const LP=2100,mx=LP*0.75-(G.bgX%LP)+(G.bgX%LP>LP*0.75+60?LP:0),my=GS-BGH+22,r=cx.createRadialGradient(mx,my,4,mx,my,46);r.addColorStop(0,'rgba(255,248,220,.35)');r.addColorStop(1,'rgba(255,248,220,0)');cx.fillStyle=r;cx.fillRect(mx-46,my-46,92,92);
     cx.fillStyle='#F4EFD8';cx.beginPath();cx.arc(mx,my,10,0,7);cx.fill();cx.fillStyle='rgba(180,175,150,.55)';cx.beginPath();cx.arc(mx-3,my-2,2.4,0,7);cx.arc(mx+3.5,my+3,1.8,0,7);cx.fill()}
   cx.fillStyle='rgba(6,14,32,'+TD[tk]+')';cx.fillRect(0,0,W,GS);return bi}
 /* Tempo: limpo, chuva, nevoeiro ou vento com folhas. Só visual, muda sozinho durante a corrida */
