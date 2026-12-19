@@ -1111,7 +1111,7 @@ $('histBody').onclick=e=>{const tr=e.target.closest('tr[data-ym]');if(!tr)return
 const cv=$('game'),cx=cv.getContext('2d',{willReadFrequently:true}) /* canvas no CPU: o Chrome não o descarta como faz com a placa gráfica */,GY=212;
 /* Escala: personagens e obstáculos 1,3× maiores; o fundo da cidade mantém o tamanho (212 px) e o céu completa por cima.
    O mundo do jogo usa as medidas antigas (GY=212); o ecrã tem 290 px de altura e o chão começa em GS. */
-const Z=1.3,H=290,GS=H-28,BGH=212,OY=GS-GY*Z;
+const Z=1.3,H=290,GS=H-28,BGH=GS,OY=GS-GY*Z;
 /* Posição do técnico: entre a esquerda e o meio do ecrã */
 let PX=70;const setPX=W=>{PX=Math.round(Math.min(420,Math.max(70,W*0.27)))};
 /* Imagens: se o ficheiro existir é usado, se não aparece uma forma simples */
