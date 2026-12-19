@@ -357,6 +357,7 @@ tbody tr:hover td{background:var(--sunk)}
 .nm-in{width:280px;font-weight:700}
 .game-wrap{position:relative;margin:0 -32px -48px;border-top:1px solid var(--line);background:var(--surface)}
 #game{display:block;width:100%;height:290px;outline:none;cursor:pointer;touch-action:manipulation}
+.game-wrap .lvl-seg,.game-wrap .share-btn,.game-wrap .cfg-btn,.game-wrap .eye-btn{background:transparent;border-color:rgba(255,255,255,.25)}.game-wrap .lvl-seg{border:1px solid rgba(255,255,255,.18)}
 .share-btn{position:absolute;top:9px;right:90px;padding:4px 11px;font-size:12px;background:rgba(4,10,24,.65);color:#fff;border-color:rgba(90,174,255,.55)}
 .cfg-btn{position:absolute;top:9px;right:52px;width:30px;height:27px;padding:0;justify-content:center;font-size:15px;background:rgba(4,10,24,.65);color:#fff;border-color:rgba(90,174,255,.55)}
 .eye-btn{position:absolute;top:9px;right:14px;width:30px;height:27px;padding:0;justify-content:center;background:rgba(4,10,24,.65);color:#fff;border-color:rgba(90,174,255,.55)}
@@ -1214,7 +1215,16 @@ function spr(k,x,y,w,h,col){let i=IMG[k],a=k;while(!i&&ALT[a]){a=ALT[a];i=IMG[a]
 const BGD={fundoM:.18,fundoT:.22,fundoP:.2,fundo:.08};
 function bgNow(){const d=new Date(),m=d.getHours()*60+d.getMinutes();return m>=480&&m<720?'fundoM':m>=720&&m<1080?'fundoT':m>=1080&&m<1160?'fundoP':'fundo'}
 const SKY=new Map();function skyOf(i){if(SKY.has(i))return SKY.get(i);let c='#0A1730';try{const k=document.createElement('canvas');k.width=k.height=1;const x=k.getContext('2d');x.drawImage(i,0,0,i.width,3,0,0,1,1);const p=x.getImageData(0,0,1,1).data;c=`rgb(${p[0]},${p[1]},${p[2]})`}catch(e){}SKY.set(i,c);return c}
-function tile(i,off,y,h){const s=h/i.height,iw=i.width*s;for(let x=-(off%iw);x<W;x+=iw)cx.drawImage(i,x,y,iw,h)}
+/* Fundo pré-redimensionado uma vez ao tamanho exato do ecrã e desenhado em píxeis inteiros:
+   assim o navegador não reamostra a imagem a cada frame e as janelas/grades não tremem */
+const TC=new Map();
+function scaled(i,hd){let m=TC.get(i);if(!m){m={};TC.set(i,m)}if(m[hd])return m[hd];
+  const wd=Math.max(1,Math.round(i.width*hd/i.height));let src=i,sw=i.width,sh=i.height;
+  while(sh/2>=hd){const c=document.createElement('canvas');c.width=Math.round(sw/2);c.height=Math.round(sh/2);const t=c.getContext('2d');t.imageSmoothingQuality='high';t.drawImage(src,0,0,c.width,c.height);src=c;sw=c.width;sh=c.height}
+  const c=document.createElement('canvas');c.width=wd;c.height=hd;const t=c.getContext('2d');t.imageSmoothingQuality='high';t.drawImage(src,0,0,wd,hd);return m[hd]=c}
+function tile(i,off,y,h){const d=devicePixelRatio||1,hd=Math.round(h*d),c=scaled(i,hd),iw=c.width,yd=Math.round(y*d),Wd=Math.round(W*d);
+  const o=((Math.round(off*d)%iw)+iw)%iw;cx.save();cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=false;
+  for(let x=-o;x<Wd;x+=iw)cx.drawImage(c,x,yd);cx.restore()}
 function msg(txt){cx.font='700 15px Manrope,sans-serif';cx.textAlign='center';const tw=cx.measureText(txt).width+32;cx.fillStyle='rgba(4,10,24,.72)';cx.beginPath();cx.roundRect?cx.roundRect(W/2-tw/2,70,tw,34,17):cx.rect(W/2-tw/2,70,tw,34);cx.fill();cx.fillStyle='#fff';cx.fillText(txt,W/2,92)}
 function coin(c){const y=c.y+Math.sin((G.t+c.x)/9)*2;if(IMG.moeda){spr('moeda',c.x,y,c.w,c.h);return}
   cx.fillStyle='#5AAEFF';cx.beginPath();cx.arc(c.x+11,y+11,11,0,7);cx.fill();cx.fillStyle='#0A1730';cx.beginPath();cx.arc(c.x+11,y+11,7,0,7);cx.fill();cx.fillStyle='#5AAEFF';cx.fillRect(c.x+9,y+6,4,10)}
@@ -1225,6 +1235,8 @@ function trophy(x,y){cx.save();cx.shadowBlur=0;cx.fillStyle=cx.strokeStyle='#F0B
   cx.fillRect(x+5,y+8,2,3);cx.fillRect(x+2.5,y+11,7,2);
   cx.beginPath();cx.arc(x+0.5,y+3,2.6,Math.PI/2,Math.PI*1.5);cx.stroke();cx.beginPath();cx.arc(x+11.5,y+3,2.6,-Math.PI/2,Math.PI/2);cx.stroke();cx.restore()}
 function hud(bi){const xr=W-198,xs=xr-104,since=run&&G.recAt!=null?G.t-G.recAt:-1,hi=run?G.hi0:HI(),sh=bi?4:0;
+  {const gr=cx.createLinearGradient(0,0,0,58);gr.addColorStop(0,'rgba(4,10,24,.82)');gr.addColorStop(.6,'rgba(4,10,24,.45)');gr.addColorStop(1,'rgba(4,10,24,0)');cx.save();cx.shadowBlur=0;cx.fillStyle=gr;cx.fillRect(0,0,W,58);cx.restore()} /* faixa escura em degradê por trás da barra */
+
   cx.textAlign='right';cx.shadowColor='rgba(0,0,0,.8)';cx.shadowBlur=sh;
   cx.font='700 10px Manrope,sans-serif';cx.fillStyle=bi?'rgba(255,255,255,.75)':C['--muted'];cx.fillText('PONTUAÇÃO',xs,17);cx.fillText('RECORDE',xr,17);
   cx.font='600 17px "JetBrains Mono",monospace';cx.fillStyle=bi?'#fff':C['--fg'];
