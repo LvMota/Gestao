@@ -1214,7 +1214,13 @@ function spr(k,x,y,w,h,col){let i=IMG[k],a=k;while(!i&&ALT[a]){a=ALT[a];i=IMG[a]
 /* Fundo conforme a hora do PC: manhã 8h–12h, tarde 12h–18h, pôr do sol 18h–19h20, noite 19h20–8h */
 const BGD={fundoM:.18,fundoT:.22,fundoP:.2,fundo:.08};
 function bgNow(){const d=new Date(),m=d.getHours()*60+d.getMinutes();return m>=480&&m<720?'fundoM':m>=720&&m<1080?'fundoT':m>=1080&&m<1160?'fundoP':'fundo'}
-const SKY=new Map();function skyOf(i){if(SKY.has(i))return SKY.get(i);let c='#0A1730';try{const k=document.createElement('canvas');k.width=k.height=1;const x=k.getContext('2d');x.drawImage(i,0,0,i.width,3,0,0,1,1);const p=x.getImageData(0,0,1,1).data;c=`rgb(${p[0]},${p[1]},${p[2]})`}catch(e){}SKY.set(i,c);return c}
+const SKY=new Map();function skyOf(i){if(SKY.has(i))return SKY.get(i);let c='#0A1730';
+  /* Cor do céu: média só dos píxeis de céu (azuis/escuros) das primeiras linhas, ignorando árvores, telhados e nuvens */
+  try{const w=Math.min(i.width,4000),k=document.createElement('canvas');k.width=w;k.height=8;const x=k.getContext('2d');x.drawImage(i,0,0,i.width,8,0,0,w,8);
+    const p=x.getImageData(0,0,w,8).data;let r=0,g=0,b=0,n=0;
+    for(let q=0;q<p.length;q+=4){const R=p[q],Gc=p[q+1],B=p[q+2];if(B>R+25&&B>Gc+5&&B-R<230){r+=R;g+=Gc;b+=B;n++}}
+    if(n>20)c=`rgb(${Math.round(r/n)},${Math.round(g/n)},${Math.round(b/n)})`;else{x.drawImage(i,0,0,i.width,3,0,0,1,1);const d=x.getImageData(0,0,1,1).data;c=`rgb(${d[0]},${d[1]},${d[2]})`}}catch(e){}
+  SKY.set(i,c);return c}
 /* Fundo pré-redimensionado uma vez ao tamanho exato do ecrã e desenhado em píxeis inteiros:
    assim o navegador não reamostra a imagem a cada frame e as janelas/grades não tremem */
 const TC=new Map();
