@@ -1191,7 +1191,7 @@ const blocked=()=>!gameVis||$('tab-dash').hidden||!$('tab-calc').hidden||documen
 function cols(){const cs=getComputedStyle(document.documentElement);['--bg','--surface','--sunk','--line','--fg','--muted','--accent','--bad','--warn','--g2'].forEach(n=>C[n]=cs.getPropertyValue(n).trim())}
 /* Modo grande: o jogo fica numa janela maior por cima da página; tudo é desenhado com uma escala extra S */
 let BIG=false,SC=1;const DS=()=>(devicePixelRatio||1)*SC;
-function size(){SC=BIG?Math.max(1,Math.min(2.1,innerHeight*0.8/H)):1;cv.style.height=Math.round(H*SC)+'px';
+function size(){SC=BIG?Math.max(1,Math.min(1.6,innerHeight*0.8/H)):1;cv.style.height=Math.round(H*SC)+'px';
   const d=DS();W=(cv.clientWidth||600)/SC;setPX(W/Z);cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0);if(!run||paused)draw()}
 function setBig(v){BIG=!!v&&gameVis;wrapEl.classList.toggle('big',BIG);const b=$('gBig');if(b){b.title=BIG?'Reduzir':'Expandir';b.innerHTML=BIG?ICO_MIN:ICO_MAX}
   size();draw();requestAnimationFrame(()=>{size();draw()})}
@@ -1391,7 +1391,7 @@ lvlUI();
 function cfgUI(){const sw=$('gSuits');if(!sw.children.length)sw.innerHTML=Object.entries(SUITS).map(([k,v])=>`<button data-suit="${k}" title="${v.n}" aria-label="Fato ${v.n}" style="--sw:${v.c}"></button>`).join('');sw.querySelectorAll('[data-suit]').forEach(b=>b.classList.toggle('on',b.dataset.suit===SUIT()));
   $('gCfgBox').querySelectorAll('[data-ch]').forEach(b=>{b.classList.toggle('on',(S.gameChar||'m')===b.dataset.ch);const im=b.querySelector('img');if(im&&!im.src)im.src=SPR[b.dataset.ch==='f'?'f_run1':'run1']})}
 $('gCfg').onclick=e=>{e.stopPropagation();e.currentTarget.blur();const bx=$('gCfgBox');if(bx.hidden){if(run)pause();cfgUI()}bx.hidden=!bx.hidden};
-  {const bb=$('gBig');if(bb){bb.innerHTML=ICO_MAX;bb.onclick=e=>{e.stopPropagation();setBig(!BIG)}}
+  {const bb=$('gBig');if(bb){bb.innerHTML=ICO_MAX;bb.onclick=e=>{e.stopPropagation();e.currentTarget.blur();setBig(!BIG)}}
    addEventListener('keydown',e=>{if(e.key==='Escape'&&BIG)setBig(false)});addEventListener('resize',()=>{if(BIG){size();draw()}})}
 $('gCfgBox').onclick=e=>{e.stopPropagation();const sb=e.target.closest('[data-suit]');if(sb){S.gameSuit=sb.dataset.suit;save();cfgUI();draw();return}const b=e.target.closest('[data-ch]');if(!b)return;S.gameChar=b.dataset.ch;save();cfgUI();draw();setTimeout(()=>$('gCfgBox').hidden=true,180)};
 document.addEventListener('click',()=>{$('gCfgBox').hidden=true});
